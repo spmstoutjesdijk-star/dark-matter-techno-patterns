@@ -1,0 +1,54 @@
+# Dark Matter DM-AMPER-P 0.9.2: aansluitende patterns-route, STEELPAD, acid HOLD21/DEC48/DRV9, percussie + bassline (geen kick), externe clock-in
+wait 600
+expect bpm 135
+expect pat 1
+expect cc0_79 21
+expect cc0_80 48
+expect cc0_81 9
+expect cc0_95 96
+expect seq0 28013
+expect seq1 37008
+expect seq2 257
+expect seq3 17476
+expect seq4 62162
+expect seq5 1
+expect seq6 1
+expect seq7 17476
+expect cc4_95 118
+expect cc2_95 100
+expect cc2_81 18
+expect cc7_19 9
+expect cc7_95 104
+expect cmp6 0
+expect tlen5 16
+expect tlen0 16
+expect tlen1 16
+expect tlen4 16
+wav dm.wav
+tap PLAY
+wait 60
+expect running 1
+wait 1140
+tap PLAY
+wait 300
+expect running 0
+midi TRS FA 00 00
+wait 20
+expect running 1
+expect extsync 1
+clock 24 19
+wait 100
+expect step 3
+midi TRS FC 00 00
+wait 100
+expect running 0
+wavstop
+# oude flash-bank wordt genegeerd, ingebouwde DM-samples spelen altijd
+data app/tests/dm_oldbank.bin 0x97000
+reboot
+wait 600
+expect bank 0
+expect bpm 135
+expect cc0_79 21
+expect cc0_80 48
+expect cc0_81 9
