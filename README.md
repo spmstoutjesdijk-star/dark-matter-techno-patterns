@@ -1,6 +1,6 @@
 # Dark Matter Techno Patterns
 
-![Dark Matter Techno Patterns](docs/card.png)
+<img src="docs/card.png" width="180" alt="Dark Matter Techno Patterns">
 
 Dear FM-1 friends,
 
