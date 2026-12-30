@@ -2,6 +2,8 @@
 
 \*\*Video:\*\* \[Dark Matter in 60 seconds](docs/dark-matter-60s.mp4) — Beats + Patterns together on two FM-1s.
 
+**Full instruction & demo (4:17):** [Watch on YouTube](https://youtu.be/OmzfNUAt-Ng)
+
 # Dark Matter Techno Patterns
 
 <img src="docs/card.png" width="180" alt="Dark Matter Techno Patterns">
