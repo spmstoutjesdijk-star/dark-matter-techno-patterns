@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DM-AMPER-P 0.3 sample-set uit de makers mp3-files.zip (eigen samples van de maker).
+"""DM-AMPER-P 0.3 sample-set uit Stephans mp3-files.zip (prive test, rechten onbekend).
 Bron-WAVs (22050 Hz mono, uit MP3) in ../../samples-patterns03.
 16 slots: 8 tracks + 8 extra via sample-locks (CC19). Gebruik: gen_dm_patterns03.py OUT.c"""
 import math, os, struct, sys, wave
@@ -81,7 +81,7 @@ SAMPLES = [
     ("HARSH",   "14_synth_screech_harsh.wav",              0.50, "best",  False, 0.75),
     ("GHOST",   "19_vocal_texture_reverse_ghost.wav",      0.80, "end",   False, 0.80),
 ]
-lines = ["/* Dark Matter Patterns 0.3 samples, 22050 Hz 16-bit mono (gen_dm_patterns03.py; eigen samples van de maker) */",
+lines = ["/* Dark Matter Patterns 0.3 samples, 22050 Hz 16-bit mono (gen_dm_patterns03.py; prive test, rechten onbekend) */",
          '#include "samples.h"', ""]
 table, total = [], 0
 for idx, (name, fn, sec, mode, loop, gain) in enumerate(SAMPLES):

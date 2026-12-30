@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """DM-AMPER-P 0.9.1: alleen INDCHORD vervangen door STEELPAD (privé test).
-de maker: 0.9 bijna goed, maar INDCHORD geen mooi geluid. Nieuw op
+Stephan: 0.9 bijna goed, maar INDCHORD geen mooi geluid. Nieuw op
 slot 2 / spoor 3: donkere holle industriële pad/stab, één gestemde
 F-toon (geen vol distorted akkoord), FM/staalresonantie uit zijn
 pack als laag, trage attack/beweging, donker lowpass, lichte
@@ -8,22 +8,22 @@ saturatie, geen distortion-wash. Rest samples exact als 0.9
 (percussie, BASSLN, acid). CHORD2-slot bestaat niet meer (slot 10
 is TOMF-percussie sinds 0.7), dus geen variant-slot.
 0.9: meer percussie + aparte rolling bassline.
-de maker: percussie in 0.8 te weinig; bassline erbij, anders dan de
+Stephan: percussie in 0.8 te weinig; bassline erbij, anders dan de
 303 acid bass. Slot 9 (was FMSTAB2) wordt BASSLN: diepe ronde
 sub-bass (sine F1 + F2-harmonische, lichte saturatie, LP, geen
 resonantie/squelch), gespeeld op spoor 8 via pattern-CC19=9,
 off-beat/rolling in F mineur. Rest samples exact als 0.7/0.8.
-0.6 samenhangend maar te leeg/braaf (de maker). Motief/samenhang van
+0.6 samenhangend maar te leeg/braaf (Stephan). Motief/samenhang van
 0.6 behouden, voller en rauwer: saturatie/resonantie een stap omhoog,
 sample-peaks 0.42->0.48, schone gain (geen flinke oversturing).
-de maker: meer percussie, geen kicks, ratelende trommeltjes. Nieuw:
+Stephan: meer percussie, geen kicks, ratelende trommeltjes. Nieuw:
 TOMF (synth-tom in F, pitch-drop, staallaag) en RATTLE (chain/steam/
 grinder als shaker-ratel) in slots 10/12 (was chord2/press-stab),
 gespeeld via CC19-locks op het metalhit-spoor, met retrigs.
 Alle gestemde lagen strikt F mineur (F/Ab/C/Eb).
 Kern = eigen synthese gestemd op F (CC16-locks: 64=F 72=Ab 82=C 90=Eb 95=F+12):
-acid303, FM-metal stab, distorted Fm-chord stab, squelch. de makers pack
-(eigen samples van de maker) alleen zwaar bewerkt als laag: bandpass/
+acid303, FM-metal stab, distorted Fm-chord stab, squelch. Stephans pack
+(mp3-files.zip, rechten onbekend) alleen zwaar bewerkt als laag: bandpass/
 resonantie, saturatie, bitcrush, korte envelopes, pitch-shift naar F.
 Geen letterlijke foley meer. 16 slots, 22050 Hz mono. Gebruik: OUT.c"""
 import math, os, struct, sys, wave
@@ -126,7 +126,7 @@ def fm_stab(sec=0.44, f0=F3, ratio=1.5, layer="01_foley_steel_pipe_impact.wav"):
         y += a * np.sin(2 * np.pi * f0 * m * t
                         + 6.0 * np.exp(-t / 0.018) * np.sin(2 * np.pi * f0 * ratio * t)) * np.exp(-t / d)
     y = ring(y, f0 * 3.41, t, 0.42)
-    # staal uit de makers pack als gestemde resonantielaag, hoorbaar metaal
+    # staal uit Stephans pack als gestemde resonantielaag, hoorbaar metaal
     steel = (0.85 * biquad(excerpt(layer, sec), "bp", f0 * 8, q=4)
              + 0.50 * biquad(excerpt("02_foley_chain_rattle.wav", sec), "bp", 1397, q=5)
              + 0.38 * biquad(excerpt("04_foley_angle_grinder.wav", sec, "best"), "bp", 2093, q=6))
@@ -137,7 +137,7 @@ def steel_pad(sec=0.58):
     Sine/triangle F2 met holle kwint/octaaf-harmonischen (C3/F3),
     lichte detune-beating voor trage beweging, inharmonische
     FM-staalpartialen die zacht wegsterven, staalresonantie uit
-    de makers pack (pipe/door) als bandpass-laag op F-harmonischen.
+    Stephans pack (pipe/door) als bandpass-laag op F-harmonischen.
     Trage attack, donker lowpass, lichte saturatie; geen akkoord,
     geen distortion-wash. Tune-lock op stap 8 zet hem op Ab."""
     n = int(sec * SR); t = np.arange(n) / SR
@@ -151,7 +151,7 @@ def steel_pad(sec=0.58):
                         + 2.5 * np.exp(-t / 0.09) * np.sin(2 * np.pi * F2 * 1.5 * t)) * np.exp(-t / d)
     y = biquad(sat(y * 0.55, 1.25), "lp", 820)          # donker, lichte saturatie
     y = biquad(y, "hp", 52)
-    # staal uit de makers pack als gestemde resonantielaag (geen foley)
+    # staal uit Stephans pack als gestemde resonantielaag (geen foley)
     steel = (0.42 * biquad(excerpt("01_foley_steel_pipe_impact.wav", sec), "bp", 349.23, q=6)
              + 0.30 * biquad(excerpt("03_foley_heavy_steel_door.wav", sec), "bp", 698.46, q=6)
              + 0.20 * biquad(excerpt("17_synth_FM_dissonant_metal.wav", sec, "best"), "bp", 1046.5, q=7))

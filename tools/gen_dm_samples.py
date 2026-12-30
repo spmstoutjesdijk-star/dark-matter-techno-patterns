@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dark Matter: de makers samples als ingebouwde set (eigen samples van de maker, publicatie toegestaan).
+"""Dark Matter: Stephans samples als ingebouwde set (privé testbuild, niet publiceren).
 Leest de verwerkte WAVs uit ../../samples-dark-matter, resamplet 44.1k -> 22050 mono 16-bit,
 trimt staarten zodat de image past, schrijft app/dsp/samples.c in hetzelfde formaat als gen_samples.py.
 Gebruik: gen_dm_samples.py OUT.c"""
@@ -39,7 +39,7 @@ def load(path, maxsec):
         y[-fade + k] = int(y[-fade + k] * (fade - k) / fade)
     return y
 
-lines = ["/* Dark Matter: de makers samples, 22050 Hz 16-bit mono (gen_dm_samples.py; prive test) */",
+lines = ["/* Dark Matter: Stephans samples, 22050 Hz 16-bit mono (gen_dm_samples.py; prive test) */",
          '#include "samples.h"', ""]
 table, total = [], 0
 for idx, (fn, name, maxsec) in enumerate(SAMPLES):

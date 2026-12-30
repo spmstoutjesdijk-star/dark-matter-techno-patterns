@@ -5,8 +5,8 @@
 Db/Gb-wrijving eruit: alle gestemde lagen strikt F mineur (F/Ab/C/Eb),
 chord-detune smaller, zodat presets als een geheel klinken.
 Kern = eigen synthese gestemd op F (CC16-locks: 64=F 72=Ab 82=C 90=Eb 95=F+12):
-acid303, FM-metal stab, distorted Fm-chord stab, squelch. de makers pack
-(eigen samples van de maker) alleen zwaar bewerkt als laag: bandpass/
+acid303, FM-metal stab, distorted Fm-chord stab, squelch. Stephans pack
+(mp3-files.zip, rechten onbekend) alleen zwaar bewerkt als laag: bandpass/
 resonantie, saturatie, bitcrush, korte envelopes, pitch-shift naar F.
 Geen letterlijke foley meer. 16 slots, 22050 Hz mono. Gebruik: OUT.c"""
 import math, os, struct, sys, wave
@@ -109,7 +109,7 @@ def fm_stab(sec=0.44, f0=F3, ratio=1.5, layer="01_foley_steel_pipe_impact.wav"):
         y += a * np.sin(2 * np.pi * f0 * m * t
                         + 6.0 * np.exp(-t / 0.018) * np.sin(2 * np.pi * f0 * ratio * t)) * np.exp(-t / d)
     y = ring(y, f0 * 3.41, t, 0.42)
-    # staal uit de makers pack als gestemde resonantielaag, hoorbaar metaal
+    # staal uit Stephans pack als gestemde resonantielaag, hoorbaar metaal
     steel = (0.85 * biquad(excerpt(layer, sec), "bp", f0 * 8, q=4)
              + 0.50 * biquad(excerpt("02_foley_chain_rattle.wav", sec), "bp", 1397, q=5)
              + 0.38 * biquad(excerpt("04_foley_angle_grinder.wav", sec, "best"), "bp", 2093, q=6))

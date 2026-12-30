@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dark Matter Industrial: ingebouwde sample-set voor DM-AMPER-P (privé test).
-Eigen synthese (acid/steel/drone/blip/perc, vrij te gebruiken) + de makers
+Eigen synthese (acid/steel/drone/blip/perc, vrij te gebruiken) + Stephans
 metallic/bassstab/bassline uit ../../samples-dark-matter. 22050 Hz mono 16-bit.
 Gebruik: gen_dm_industrial.py OUT.c"""
 import math, random, struct, sys, wave, os

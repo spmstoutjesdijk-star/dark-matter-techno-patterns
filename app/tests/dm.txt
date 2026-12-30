@@ -1,4 +1,4 @@
-# Dark Matter DM-AMPER-P 0.9.2: aansluitende patterns-route, STEELPAD, acid HOLD21/DEC48/DRV9, percussie + bassline (geen kick), externe clock-in
+# Dark Matter DM-AMPER-P 1.1 TEST Ghost Obelisks: kolommen deels gesloten (cutoffs lager), filter-LFO per kolom, route/STEELPAD/acid HOLD21/DEC48/DRV9, percussie + bassline (geen kick), externe clock-in
 wait 600
 expect bpm 135
 expect pat 1
@@ -15,7 +15,15 @@ expect seq5 1
 expect seq6 1
 expect seq7 17476
 expect cc4_95 118
-expect cc2_95 100
+expect cc2_95 102
+expect cc0_74 78
+expect cc1_74 86
+expect cc2_74 62
+expect cc4_74 94
+expect cc7_74 56
+expect cc0_105 21
+expect cc1_105 21
+expect cc5_105 21
 expect cc2_81 18
 expect cc7_19 9
 expect cc7_95 104

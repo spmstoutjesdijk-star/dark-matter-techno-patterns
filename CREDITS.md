@@ -8,3 +8,8 @@
   the SDK when building and are part of the released package; they are not in this repository.
 - **AmperBeats** (`app/`, `werkstatt/`, `tools/`): Ambrosius Amper, MPL-2.0. The built-in test sounds are
   synthesised by `tools/gen_samples.py`.
+
+- **Dark Matter Techno Patterns** sounds and presets: Dark Matter (maker).
+  Own synthesis plus heavily processed layers from the maker's own
+  industrial samples, published with the maker's permission; see
+  `DARK-MATTER.md`.

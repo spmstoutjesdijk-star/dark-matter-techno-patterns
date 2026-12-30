@@ -5,7 +5,7 @@
   "author": "Dark Matter",
   "license": "MPL-2.0",
   "tagline": "industrial techno sounds, acid and metal for the FM-1",
-  "description": "Industrial techno patterns for the M-VAVE FM-1: acid (hold 21, decay 48, drive 9), FM stabs, STEELPAD, rattling percussion, a rolling bassline and drone, no kick. 16 connected presets at 135 BPM in F minor; follows MIDI clock.",
+  "description": "Industrial techno patterns for the M-VAVE FM-1: acid (hold 21, decay 48, drive 9), FM steel stabs, STEELPAD, rattling percussion, rolling bassline, drone, no kick. 16 connected presets as layers opened live by filter cutoff, 135 BPM F minor. Made to pair with Dark Matter Techno Beats; MIDI clock.",
   "tags": [
     "groovebox",
     "sampler",
@@ -33,5 +33,5 @@
       "companion"
     ]
   },
-  "credits": "Built on fm1-base by Charles Vestal and contributors, and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+  "credits": "Built on fm1-base by Charles Vestal and contributors, and felucca-bsp, from Felucca by Leo Kuroshita (H\u00fcgelton Instruments)."
 }

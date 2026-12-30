@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """DM-AMPER-P 0.4.1: echte industriële techno-sounds (privé test).
 Kern = eigen synthese gestemd op F (CC16-locks: 64=F 72=Ab 82=C 90=Eb 95=F+12):
-acid303, FM-metal stab, distorted Fm-chord stab, squelch. de makers pack
-(eigen samples van de maker) alleen zwaar bewerkt als laag: bandpass/
+acid303, FM-metal stab, distorted Fm-chord stab, squelch. Stephans pack
+(mp3-files.zip, rechten onbekend) alleen zwaar bewerkt als laag: bandpass/
 resonantie, saturatie, bitcrush, korte envelopes, pitch-shift naar F.
 Geen letterlijke foley meer. 16 slots, 22050 Hz mono. Gebruik: OUT.c"""
 import math, os, struct, sys, wave
