@@ -1,4 +1,6 @@
-> **Part of a pair:** Dark Matter Techno Patterns is made to be played together with [Dark Matter Techno Beats](https://thefirmwarehub.com/firmware/darkmattertechnobeats/) on a second FM-1 — Beats carries the rhythm, Patterns carries the industrial techno sounds. Source: [dark-matter-techno-beats](https://github.com/spmstoutjesdijk-star/dark-matter-techno-beats).
+> \*\*Part of a pair:\*\* Dark Matter Techno Patterns is made to be played together with \[Dark Matter Techno Beats](https://thefirmwarehub.com/firmware/darkmattertechnobeats/) on a second FM-1 — Beats carries the rhythm, Patterns carries the industrial techno sounds. Source: \[dark-matter-techno-beats](https://github.com/spmstoutjesdijk-star/dark-matter-techno-beats).
+
+\*\*Video:\*\* \[Dark Matter in 60 seconds](docs/dark-matter-60s.mp4) — Beats + Patterns together on two FM-1s.
 
 # Dark Matter Techno Patterns
 
@@ -22,9 +24,9 @@ Curious to see what creations everyone comes up with!
 
 Rumble on, dudes!!
 
----
+\---
 
-**Maker: Dark Matter** · Version 1.1 (`DM-AMPER-P 1.1`) · Firmware identity `FM-1_93200`
+**Maker: Dark Matter** · Version 1.1 (`DM-AMPER-P 1.1`) · Firmware identity `FM-1\_93200`
 
 Industrial techno sounds and metal for the M-VAVE FM-1, built as one half
 of a two-FM-1 liveset: this unit plays the techno sounds, while
@@ -43,31 +45,31 @@ Ambrosius Amper (MPL-2.0), on fm1-base / felucca-bsp. See `CREDITS.md`,
 
 ## Sound and presets
 
-- 135 BPM, F minor, starts on GROOVE. One recurring acid motif
-  (F F Ab Eb | F F C Ab) with call-and-response layers, so the presets
-  connect into one set.
-- Tracks: ACID303, FMSTAB, STEELPAD, SQUELCH, METALHIT (rattling
-  percussion, toms and metal, no kick), DARKDRN, TEXTURE, BASSLN
-  (a deep rolling bassline, deliberately different from the 303 acid).
-- The acid bass starts in every preset with envelope **HOLD 21,
-  DECAY 48, DRIVE 9** and sits back in the mix.
-- 16 presets, switch with **SEQ + white key 1-16** (name shows on screen):
-  1 INTRO, 2 GROOVE, 3 PEAK, 4 BREAK, 5 GROOVE 2, 6 PEAK 2, 7 BREAK 2,
-  8 OUTRO, 9 INTRO 2, 10 GROOVE 3, 11 GROOVE 4, 12 PEAK 3, 13 PEAK 4,
-  14 FILL, 15 REBUILD, 16 TRANSIT.
+* 135 BPM, F minor, starts on GROOVE. One recurring acid motif
+(F F Ab Eb | F F C Ab) with call-and-response layers, so the presets
+connect into one set.
+* Tracks: ACID303, FMSTAB, STEELPAD, SQUELCH, METALHIT (rattling
+percussion, toms and metal, no kick), DARKDRN, TEXTURE, BASSLN
+(a deep rolling bassline, deliberately different from the 303 acid).
+* The acid bass starts in every preset with envelope **HOLD 21,
+DECAY 48, DRIVE 9** and sits back in the mix.
+* 16 presets, switch with **SEQ + white key 1-16** (name shows on screen):
+1 INTRO, 2 GROOVE, 3 PEAK, 4 BREAK, 5 GROOVE 2, 6 PEAK 2, 7 BREAK 2,
+8 OUTRO, 9 INTRO 2, 10 GROOVE 3, 11 GROOVE 4, 12 PEAK 3, 13 PEAK 4,
+14 FILL, 15 REBUILD, 16 TRANSIT.
 
 ### Playing the layers
 
 The 8 tracks are columns that start partly closed, each with a slow
 filter LFO, so you open the layers live while Beats carries the groove:
 
-- **Black key 1-8** selects a track, then **EDIT → FILTER**, **knob 1**
-  is that layer's cutoff.
-- **White keys 9-16** mute/unmute layers 1-8.
-- **SEQ + white key 1-16** switches preset on the bar.
-- There is no DJ master filter; transitions are preset change + mutes +
-  cutoff per layer.
-- EDIT/ENV/SEL/LFO/FX/GLO/ARP menus as in AmperBeats, ALGORITHM = tempo.
+* **Black key 1-8** selects a track, then **EDIT → FILTER**, **knob 1**
+is that layer's cutoff.
+* **White keys 9-16** mute/unmute layers 1-8.
+* **SEQ + white key 1-16** switches preset on the bar.
+* There is no DJ master filter; transitions are preset change + mutes +
+cutoff per layer.
+* EDIT/ENV/SEL/LFO/FX/GLO/ARP menus as in AmperBeats, ALGORITHM = tempo.
 
 ### Connected set route
 
@@ -91,7 +93,7 @@ Install the `.fwsc` from the GitHub release with M-Flasher or the
 and install at low volume, one unit at a time. The startup screen should
 show `DM-AMPER-P 1.1`.
 
-> **Warning:** the first Dark Matter boot overwrites pattern slots 1-16
+> \*\*Warning:\*\* the first Dark Matter boot overwrites pattern slots 1-16
 > with the presets above. Back up your own patterns first.
 
 A sample bank left in flash by AmperBeats is ignored: the built-in
@@ -109,8 +111,8 @@ the maker's permission. Samples, presets and logo are built into the
 
 Full source is in this repository (`app/`, `base/`, `tools/`, `tests/`).
 See the upstream AmperBeats documentation for the toolchain; `build.sh`
-builds the firmware package. The `tools/gen_dm_patterns*.py` scripts
-generate the built-in sounds; `tools/gen_dm_patterns11.py` builds the
+builds the firmware package. The `tools/gen\_dm\_patterns\*.py` scripts
+generate the built-in sounds; `tools/gen\_dm\_patterns11.py` builds the
 1.1 sound set.
 
 ## Licence
@@ -118,3 +120,4 @@ generate the built-in sounds; `tools/gen_dm_patterns11.py` builds the
 MPL-2.0, see `LICENSE`. Built on fm1-base by Charles Vestal and
 contributors and felucca-bsp, from Felucca by Leo Kuroshita
 (Hügelton Instruments); see `CREDITS.md` and `base/CREDITS.md`.
+
