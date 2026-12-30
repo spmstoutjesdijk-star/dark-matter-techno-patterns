@@ -11,6 +11,6 @@
     "synth"
   ],
   "sounds": "own: synthesis by the maker (Dark Matter) plus heavily processed layers from the maker's own industrial samples. See DARK-MATTER.md.",
-  "what": "Industrial techno patterns for the M-VAVE FM-1: acid (hold 21, decay 48, drive 9), FM stabs, STEELPAD, rattling percussion, a rolling bassline and drone, no kick. 16 connected presets at 135 BPM in F minor; follows MIDI clock.",
+    "what": "Industrial techno patterns for the M-VAVE FM-1: acid (hold 21, decay 48, drive 9), FM stabs, STEELPAD, rattling percussion, a rolling bassline and drone, no kick. 16 connected presets at 135 BPM in F minor. Made to pair with Dark Matter Techno Beats; follows MIDI clock.",
   "verify": "hub-4a14a186"
 }
