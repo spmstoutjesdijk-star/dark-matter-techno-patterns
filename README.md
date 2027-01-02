@@ -1,6 +1,6 @@
 > **Part of a pair:** Dark Matter Techno Patterns is made to be played together with [Dark Matter Techno Beats](https://thefirmwarehub.com/firmware/darkmattertechnobeats/) on a second FM-1 — Beats carries the rhythm, Patterns carries the industrial techno sounds. Source: [dark-matter-techno-beats](https://github.com/spmstoutjesdijk-star/dark-matter-techno-beats).
 
-**Video:** [Dark Matter in 60 seconds](docs/dark-matter-60s.mp4) — Beats + Patterns together on two FM-1s.
+**Video:** Full instruction & demo (4:46): [Watch on YouTube](https://youtu.be/dG0YdSrohnQ)
 
 # Dark Matter Techno Patterns
 
