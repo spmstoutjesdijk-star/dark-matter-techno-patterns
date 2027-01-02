@@ -1,4 +1,4 @@
-# Dark Matter Techno Patterns (DM-AMPER-P 1.1)
+# Dark Matter Techno Patterns (DM-AMPER-P 2.4)
 
 Fork van AmperBeats 1.0.1 (Zedehzedeh/AmperBeats, MPL-2.0; fm1-base/felucca-bsp),
 commit e0d1b8b803a907fc8c15beac7852a3de3a4e77f4. Maker: Dark Matter.
@@ -6,23 +6,22 @@ Identiteit FM-1_93200 (id_prefix FM-1_932; upstream FM-1_2673..).
 
 Wijzigingen: Dark Matter-logo-splash "TECHNO PATTERNS / DM-AMPER-P 0.1",
 industriële sample-set ingebouwd (eigen synthese: acid/steel/drone/fm-blip/perc;
-Stephans metallic/bassstab/bassline; 22050 Hz mono), geen kick,
+metallic samples van de maker/bassstab/bassline; 22050 Hz mono), geen kick,
 8 presets (patterns 1-8: intro/groove/peak/break/groove2/peak2/break2/outro,
 135 BPM F mineur, acid-tune-locks, filter-LFO's, delay/reverb, naam op scherm),
 start op groove, zachte compressor zonder sidechain,
 MIDI clock-in (USB+TRS, FA/FB/FC; 1 s geen F8 = weer master).
 Eerste DM-boot zet presets 1-8 en compressor-defaults; daarna eigen patronen.
 Bestaande samplebank in flash houdt voorrang boven de ingebouwde set.
-Samples zijn van de maker (Dark Matter) en mogen gepubliceerd worden;
-ze zitten ingebouwd in de .fwsc.
+Privé testbuild: samples van de maker niet publiceren tot rechten duidelijk zijn.
 
 v0.2: 16 presets (1-8 als 0.1 + 9 intro2, 10 groove3, 11 groove4, 12 peak3,
 13 peak4, 14 fill, 15 rebuild, 16 transit), meer locks/conditions/retrigs,
 polymeter tracklengtes (metal/stab 12/14), uur-setkaart in installatienotitie.
 Seeding vult alleen lege plekken (rsv 0xD2): eigen 0.1-patronen blijven staan.
-Stephan testte 0.1 beide units samen: "dit is het".
+De maker testte 0.1 beide units samen: "dit is het".
 
-v0.3: rolcorrectie Stephan: Patterns = alleen techno sounds/metal, geen beatrol
+v0.3: rolcorrectie De maker: Patterns = alleen techno sounds/metal, geen beatrol
 (ritme van Beats-unit). Nieuw samplepack mp3-files.zip (19 MP3, rechten onbekend,
 prive): 16 slots 22050 Hz mono (8 tracks acid/fm-metal/pipe/chain/steam/glitch/
 drone-loop/screech + acidhot/door/grind/press/arcs/hall-loop/harsh/ghost via
@@ -31,7 +30,7 @@ sound-lagen; FILL = screech/glitch-overgang, geen perc-roll. Eerste 0.3-boot
 forceert preset-update 1-16 (rsv 0xD3, backup nodig; NPAT=16 dus geen plekken
 buiten 1-16). Niet gebruikt: sub drone, transformer hum, whisper (bankruimte).
 
-v0.3.1: fix samplebank-voorrang. Stephan hoorde in Patterns 0.3 niets van
+v0.3.1: fix samplebank-voorrang. De maker hoorde in Patterns 0.3 niets van
 mp3-files.zip: een bestaande AmperBeats-bank in flash (0x97000, geldig FDSB)
 verving de ingebouwde SMP-set volledig (eng_bank_set in bank_load).
 Nu wordt de flash-bank genegeerd (bank_load zet altijd eng_bank_set(0);
@@ -40,11 +39,11 @@ staan maar speelt niet). Presets/samples exact als 0.3, rsv blijft 0xD3
 (geen nieuwe preset-overschrijving). Hosttest: geldige oude bank in
 gesimuleerde flash + reboot -> expect bank 0 (voor fix: bank 1).
 
-v0.4: Stephan hoorde de 0.3-samples wel op de andere FM-1 (oude flash-bank
+v0.4: De maker hoorde de 0.3-samples wel op de andere FM-1 (oude flash-bank
 op unit 1 dus bevestigd als oorzaak), maar vond het resultaat niet mooi:
 te letterlijk foley. 0.4 = echte industriele techno-sounds: kern eigen
 synthese gestemd op F (acid303, FM-metal stab, distorted Fm-chord stab,
-squelch; FFT F2/F3), Stephans pack alleen zwaar bewerkt als laag
+squelch; FFT F2/F3), het samplepack van de maker alleen zwaar bewerkt als laag
 (bandpass-resonantie op F-harmonischen, saturatie, bitcrush, pitch-shift
 hum 50Hz->F1, korte envelopes). Tracks: acid/fmstab/indchord/squelch/
 metalhit/darkdrone/texture/screech + acidhot/fmstab2/chord2/glitch-metal/
@@ -53,7 +52,7 @@ hypnotische acid met tune-locks F/Ab/C/Eb, stabs off-beat, screech alleen
 overgang. Bank-fix blijft (flash-bank genegeerd). Marker 0.4, rsv 0xD4
 forceert preset-update 1-16 (backup). Generator: tools/gen_dm_patterns04.py.
 
-v0.4.1: Stephan testte Beats 0.3.1 goed, Patterns 0.4 "flink overstuurd".
+v0.4.1: De maker testte Beats 0.3.1 goed, Patterns 0.4 "flink overstuurd".
 Oversturing eruit, sounds/presets behouden: sample-saturatie fors lager
 (acid 1.6/2.2->0.7/0.9, fmstab 1.8->0.8, indchord 3.0->1.0, squelch
 2.0->0.8 + crush 5/4->7/2, metalhit crush 6/2->8/1, drone 1.4->0.7,
@@ -65,7 +64,7 @@ Host-render: groove peak -21,4 dBFS, peak13 -16,6 dBFS (was -13,9 groove).
 Marker 0.4.1, rsv 0xD5 forceert preset-update (backup). Generator:
 tools/gen_dm_patterns041.py. Beats ongewijzigd.
 
-v0.4.2: Stephan testte 0.4.1 "te schoon en te zacht, melodielijn niet vol
+v0.4.2: De maker testte 0.4.1 "te schoon en te zacht, melodielijn niet vol
 genoeg" (Beats 0.3.1 goed, ongewijzigd). Middenweg: sample-saturatie/drive
 halfway terug (acid 0.7->1.1, indchord 1.0->1.8, squelch 0.8->1.3, crush
 mild), samples langer (acid 0.42s, fmstab 0.44s, chord 0.58s), track
@@ -76,7 +75,7 @@ Host-render: groove peak -14,6 dBFS, peak13 -13,1 dBFS (0.4.1: -21,4/-16,6;
 0.4 groove -13,9 maar overstuurd). Marker 0.4.2, rsv 0xD6 forceert
 preset-update (backup). Generator: tools/gen_dm_patterns042.py.
 
-v0.5: Stephan testte 0.4.2 "nog te braaf en niet industrieel genoeg"
+v0.5: De maker testte 0.4.2 "nog te braaf en niet industrieel genoeg"
 (Beats 0.3.1 goed, ongewijzigd). Les: industrieel uit klankkleur, niet
 uit volume-oversturing. Sounds wezenlijk rauwer/donkerder/metaalachtiger:
 acid wavefold + resonantie-squelch (q 0.16/0.11, snelle env, sub), fmstab/
@@ -95,7 +94,7 @@ clock-in behouden, identiteit FM-1_93200. Generator:
 tools/gen_dm_patterns05.py. DM-hosttest geslaagd; upstream-suite 4 ok /
 19 fail, zelfde als 0.4.x (alleen DM-defaults). Hardwaretest nog nodig.
 
-v0.6: Stephan testte 0.5 "al iets beter, nog niet helemaal goed
+v0.6: De maker testte 0.5 "al iets beter, nog niet helemaal goed
 genoeg, nog wat onsamenhangend" (Beats 0.3.1 goed, ongewijzigd).
 Industriele klankkleur van 0.5 behouden, samenhang toegevoegd:
 een acid-hoofdlijn-motief F F Ab Eb | F F C Ab (stappen
@@ -118,7 +117,7 @@ seq, geen polymeter, externe clock, oude bank genegeerd);
 upstream-suite 4 ok / 19 fail, zelfde als 0.5 (alleen
 DM-defaults). Hardwaretest nog nodig.
 
-v0.7: Stephan testte 0.6 "samenhangend, maar te leeg of te braaf" en
+v0.7: De maker testte 0.6 "samenhangend, maar te leeg of te braaf" en
 vroeg meer percussie erbij, geen kicks, ratelende trommeltjes (Beats
 0.3.1 goed, ongewijzigd). Motief F F Ab Eb | F F C Ab, call-and-response,
 grid en gedeelde FX van 0.6 behouden, voller/rauwer aangevuld:
@@ -144,7 +143,7 @@ DM-hosttest geslaagd (groove seq 28013/37008/257/41602, externe clock,
 oude bank genegeerd); upstream-suite 4 ok / 19 fail, zelfde als 0.6
 (alleen DM-defaults). Hardwaretest nog nodig.
 
-v0.8: Stephan testte 0.7: "de 303 acidbass is te overheersend.
+v0.8: De maker testte 0.7: "de 303 acidbass is te overheersend.
 Laat de acidbass standaard envelop hold 21 en dec 48 en drv 9
 beginnen. Extra percussie mag ook nog" (Beats 0.3.1 ongewijzigd).
 Acidbass spoor 1 (AMP/ENV: CC79 HOLD, CC80 DEC, CC81 DRV) start
@@ -166,7 +165,7 @@ cc0_81=9 in groove, na reboot en in alle 16 presets (SEQ+witte
 toets script); upstream-suite 4 ok / 19 fail, zelfde als 0.7
 (alleen DM-defaults). Hardwaretest nog nodig.
 
-v0.9: Stephan testte 0.8: percussie te weinig; bassline erbij,
+v0.9: De maker testte 0.8: percussie te weinig; bassline erbij,
 anders dan de 303 acid bass (Beats 0.3.1 ongewijzigd). Acid blijft
 exact HOLD 21 / DEC 48 / DRV 9 in alle presets, niet overheersend;
 motief/samenhang behouden, geen kick. Meer percussie: spoor 5
@@ -194,14 +193,14 @@ toets script, 80 expects ok) + cc7_19=9 (bassline) en cc4_95=118;
 upstream-suite 4 ok / 19 fail, zelfde als 0.8 (alleen DM-defaults).
 Hardwaretest nog nodig.
 
-v0.9.1: Stephan testte 0.9 "bijna goed", maar INDCHORD geen mooi
+v0.9.1: De maker testte 0.9 "bijna goed", maar INDCHORD geen mooi
 geluid (Beats 0.3.1 ongewijzigd). Alleen INDCHORD vervangen:
 slot 2 / spoor 3 = STEELPAD (generator tools/gen_dm_patterns091.py;
 alle andere 15 samples byte-identiek aan 0.9 geverifieerd).
 STEELPAD = donkere holle industriële pad/stab, één gestemde F-toon
 (sine F2 detune-beating + holle C3/F3-harmonischen, FFT-piek
 87,9 Hz; tune-lock stap 8 -> Ab), inharmonische FM-staalpartialen
-+ staalresonantie uit Stephans pack (pipe/door/FM-metal bandpass
++ staalresonantie uit het samplepack van de maker (pipe/door/FM-metal bandpass
 op F-harmonischen) als laag, trage attack 75 ms + beweging,
 donker LP 820, lichte saturatie 1.25, geen vol distorted akkoord,
 geen distortion-wash, peak 0.48, 0.58 s als INDCHORD. Stappen
@@ -217,7 +216,7 @@ FM-1_93200, image 483176 B. DM-hosttest geslaagd; upstream-suite
 4 ok / 19 fail, zelfde als 0.9 (alleen DM-defaults).
 Hardwaretest nog nodig.
 
-v0.9.2: Stephan extra wens bij 0.9.1: "maak er mooie
+v0.9.2: De maker extra wens bij 0.9.1: "maak er mooie
 aansluitende patterns van" (Beats 0.3.1 ongewijzigd).
 Sounds/levels/percussie/BASSLN exact 0.9.1, acid HOLD 21 /
 DEC 48 / DRV 9 alle presets, geen kick; alleen overgangen
@@ -242,7 +241,7 @@ incl. cc0_79=21, cc0_80=48, cc0_81=9 + steelpad-seq in alle
 16 presets (80 expects ok); upstream-suite 4 ok / 19 fail,
 zelfde als 0.9.1 (alleen DM-defaults). Hardwaretest nog nodig.
 
-v1.0 TEST (Ghost Obelisks-stijl, naast 0.9.2; Stephan vroeg
+v1.0 TEST (Ghost Obelisks-stijl, naast 0.9.2; De maker vroeg
 dezelfde soort geluiden als Ah Dek Ghost Obelisks + THE TOWER en
 keurde testversie goed; uitvoeringstoestemming 2026-12-29):
 8 sporen als synthkolommen, cutoff per kolom als hoofdinstrument
@@ -253,7 +252,7 @@ percussie 108->94, drone/texture 66->58/56, screech 86->78;
 preset-cutoffs acid -10, antwoord -14, drone -6, steelpad-fill
 104->88, rattle 106->92, bassline 62->56; levels antwoord/
 steelpad +2 compensatie. Filter-locks plafond lager (acid
-84/92/98, antwoord 92): accent-opening, Stephan draait zelf
+84/92/98, antwoord 92): accent-opening, De maker draait zelf
 verder open. Trage filter-LFO per kolom (CC105 dest FILTER=21,
 diepte 70-74, snelheid percussie 1/4, squelch 1/2, fmstab
 1 maat, acid 2, steelpad/drone 4, texture 8 maten; BASSLN-sub
@@ -273,10 +272,10 @@ DM-hosttest geslaagd; upstream-suite 4 ok / 19 fail, zelfde als
 0.9.2 blijft benchmark/release.
 
 v1.1 TEST (Ah Dek-klankkleuren, naast goedgekeurde 1.0;
-Stephan keurde 1.0 op 2026-12-30 op hardware goed als
+De maker keurde 1.0 op 2026-12-30 op hardware goed als
 "perfect" en koos "Maak nu Ah Deks geluiden na"): alleen
 samples opnieuw gebouwd (tools/gen_dm_patterns11.py, eigen
-synthese + Stephans pack, geen audio uit video) richting
+synthese + het samplepack van de maker, geen audio uit video) richting
 Ghost Obelisks/THE TOWER-wereld. Acid donkerder/holler met
 meer sub en tragere filter-env; FMSTAB dieper (sub-partial,
 langere decay 0.44->0.56s, minder harsh staal); STEELPAD
@@ -299,11 +298,195 @@ FM-1_93200-familie (pakket FM-1_932010100), image 498272 B,
 .fwsc 616816 B SHA-256
 fce0c72c44570f392d1f1636b4fb60c1f3ae9a32a47494d5a164b7a0d0657f17.
 ZIP release/dark-matter-techno-patterns-amper-1.1.zip
-541029 B. NIET geflasht/gepubliceerd; hardwaretest nodig.
-1.0 blijft benchmark.
+541029 B. 1.0 blijft benchmark.
 
-v1.1 RELEASE: Stephan testte 1.1 op 2026-12-30 op hardware
-("1.1 klinkt goed") en koos "Publiceer Patterns 1.1 eerst".
-Publicatie als GitHub-release v1.1 in de bestaande repo
-dark-matter-techno-patterns; de Firmware Hub volgt automatisch
-de nieuwste release met .fwsc. .fwsc SHA-256 fce0c72c44570f392d1f1636b4fb60c1f3ae9a32a47494d5a164b7a0d0657f17.
+## Patterns 1.2 HARD TEST (2026-12-30, naast gepubliceerde 1.1)
+De maker koos "Maak een hardere testversie in deze stijl" bij
+"Dark Matter Techno: Heavy Distortion Session"
+(https://youtu.be/82hOZR3SMFc). Benaderd met eigen synthese +
+samples van de maker (tools/gen_dm_patterns12.py), geen audio uit
+de video, geen exacte kopie. Alleen samples rauwer/
+hypnotischer: meer drive/fold/crush op FMSTAB, STEELPAD,
+SQUELCH, METALHIT, DARKDRN, TEXTURE, SCREECH/HARSH, TOMF,
+RATTLE (piek 0,36->0,38), HALLDRN, GHOSTTX, BASSLN.
+Speelwijze/steps/route 1-9-2-10-5-11-3-12-14-4-7-15-16-6-13-8/
+cutoffs/filter-LFO/levels exact 1.1 (app.c-diff alleen
+marker/rsv/commentaar); acid HOLD 21 / DEC 48 / DRV 9 en
+sample-RMS vrijwel gelijk (0,147->0,148, niet dominant),
+geen kick, rolling BASSLN apart. Sample-pieken gelijk aan 1.1.
+Host: dm.txt ok (4 ok / 19 upstream-fail door DM-defaults,
+als 1.1). Host-render groove peak -12,4 dBFS (1.1: -12,8),
+preset 13 PEAK 4 -12,7 dBFS (1.1: -12,1), geen clipping.
+Marker DM-AMPER-P 1.2, rsv 0xE0 forceert preset-update 1-16
+(backup), bank-fix en clock-in behouden, identiteit
+FM-1_93200-familie (pakket FM-1_932010200), image 498272 B,
+.fwsc 616816 B SHA-256
+1b9b73790dec58ace2c2c7cf72ddf470661d7d1ad12ea087fc953f0a014b1a32.
+ZIPs release/dark-matter-techno-patterns-amper-1.2.zip en
+gecombineerd release/dark-matter-hard-testpaar-beats-1.1-patterns-1.2.zip.
+gepubliceerde benchmark.
+
+## Patterns 2.0 DJ TEST (2026-12-31, naast live 1.1 en goedgekeurd hard 1.2)
+De maker testte hard paar Beats 1.1 + Patterns 1.2 op hardware
+("1.1 en 1.2 zijn goed") en vroeg testversies in Beats/Patterns-
+stijl gebaseerd op derden THE LAST DJ SYNTH. Eigen implementatie
+op AmperBeats-fork, geen materiaal van derden-code/geluiden/teksten (All rights
+reserved); alleen functionele speelideeen vertaald. Samples
+byte-identiek aan 1.2, presets/steps/levels/route/laagspelen
+exact 1.2, geen kick, acid HOLD 21/DEC 48/DRV 9 in alle 16
+presets host-geverifieerd (64 expects), BASSLN apart.
+Nieuw: DJ-modus (ARP buiten REC toggelt; in REC blijft ARP
+TRIG-menu). Zwarte toetsen 1-8 = punch-in vasthouden:
+GATE/CRUSH/LOWCUT/DROP(alleen DARKDRN spoor 6)/WASH/ROLL/
+PUMP/DRIVE, combineerbaar, post-compressor in engine.
+Knop 1 in DJ-modus zonder menu = masterfilter (127 open);
+buiten DJ exact laagspelen (zwart=spoor, EDIT->FILTER knop 1,
+wit 9-16 mute, SEQ+wit preset), SELECT kiest ook in DJ spoor.
+Presetnamen: PEAK HEAVY, FILL BREAK (kit-delen).
+Niet haalbaar: echo/looper/song-mode (RAM+pool vol; echo-buffer
+gaf overflow/headroom-fail, vervangen door DRIVE), 12 tracks,
+tape-stop/reverse. Host: dm.txt ok incl. DJ expects; upstream
+identiek aan 1.2. Host-render groove peak -12,4 dBFS,
+PEAK4 -12,8/-25,0, geen clipping.
+Marker DM-AMPER-P 2.0, rsv 0xE3 forceert preset-update 1-16
+(backup), identiteit FM-1_932020000, image 500804 B,
+.fwsc 616816 B SHA-256
+620f19642d2e452b17aa601075bcee7e2b40b4ad9565886cf5cfc92002a7bc49.
+ZIPs release/dark-matter-techno-patterns-amper-2.0.zip en
+gecombineerd release/dark-matter-dj-testpaar-beats-2.0-patterns-2.0.zip.
+
+## Patterns 2.1 DJ UX TEST (2026-12-31, naast live 1.1, hard 1.2, DJ 2.0)
+De maker testte Beats 2.0 + Patterns 2.0 op hardware, was niet
+tevreden: "Ik vind de interface en het gebruikersgemak van the
+last dj veel fijner werken". 2.1 = UX eerst, eigen implementatie
+van de functionele principes (geen materiaal van derden-code/geluiden/teksten/
+schermen). Samples byte-identiek aan hard 1.2 (cmp), presets/
+steps/levels/route/laagspelen exact, acid HOLD 21/DEC 48/DRV 9
+alle presets, geen kick, bank-fix/clock-in.
+UX 2.0 -> 2.1: ARP-DJ-modus weg; zwarte toetsen 1-11 ALTIJD
+punch-in (GATE/CRUSH/LOWCUT/DROP alleen drone/WASH/ROLL/PUMP/
+DRIVE + nieuw RISER/SUB/STUTTER, geen audiobuffer),
+uitzondering alleen REC/live (spoor kiezen/wissen). Knop 1
+ALTIJD masterfilter (127 open), ook in menu's; laagspelen
+zonder menu: SELECT kiest kolom, knop 2 = cutoff, knop 3 =
+reso, knop 4 = level; in menu knop 2-4 = waarden 1-3,
+PRESETS-knop = waarde 4. Wit 1-8 = mute laag, wit 9/10 = route
+vorige/volgende, wit 11/12 = INTRO/OUTRO, wit 13-16 =
+GROOVE/HEAVY/BREAK/PEAK; SEQ+wit en SAVE+wit blijven. HOME =
+altijd speelscherm (menu dicht, REC uit). PLAY tik = start in
+GROOVE/stop, PLAY vasthouden 0,6 s of ARP = auto-DJ langs route
+elke 8 maten, handmatige presetkeuze stopt auto. Schermkop =
+presetnaam (+AUTO), voetregel wit/K1, lichten volgen wit-layout.
+Bewust niet: song-opname (UX-prioriteit, niet geprobeerd),
+echo/looper/tape-stop/reverse (audiobuffer-overflow in 2.0),
+12 tracks (engine 8), wit 1-8 speelt geen spoor meer buiten
+live-opname (MIDI-noten wel). Host: dm.txt ok incl. nieuwe UX
+expects (punch zonder modus, K1, K2-cutoff, mute, HEAVY/route,
+HOME, auto-DJ wissel na 8 maten, acid 21/48/9); upstream
+Patterns 2 ok/21 fail (2.0: 4/19; extra basic/src verwachten
+oude bediening: wit speelt spoor, K1 = menuwaarde).
+Host-render groove -12,4 dBFS rms -25,7, PEAK4 -12,8/-25,0,
+geen clipping. Marker DM-AMPER-P 2.1, rsv 0xE6 forceert
+preset-update 1-16 + startpreset GROOVE (backup), identiteit
+FM-1_932020100, image 501508 B, .fwsc 616816 B SHA-256
+02ad0b0f63e625e5e180624f694094507432119136842faf6448bb26cd42809a.
+ZIPs release/dark-matter-techno-patterns-amper-2.1.zip en
+gecombineerd release/dark-matter-dj-testpaar-beats-2.1-patterns-2.1.zip.
+
+## Dark Matter Patterns 2.2 (IDEA-testbuild, 2026-12-31)
+Alles van DJ UX 2.1 exact (bediening, presets/steps/levels/route,
+samples byte-identiek aan hard Patterns 1.2, cmp geverifieerd)
+plus IDEA: EDIT vasthouden + wit 3 = nieuwe partij voor
+SELECT-spoor, tijdens spelen, elke druk nieuwe variant (scherm
+IDEA <spoor> VARIANT n); EDIT+wit 1 = UNDO vorige partij;
+EDIT+wit 4 = IDEA ALL alle sporen. Tools-banner onderaan +
+wit 1/3/4 lichten op zolang EDIT vastgehouden wordt. HOME
+herstelt originele presetpartijen, presetwissel laadt origineel
+uit bank; IDEA alleen live RAM (seq/lk/cd), flash alleen via
+expliciet SAVE. Generator eigen implementatie (geen
+derden-code/geluid/tekst): materiaal = bestaande presetpartijen
+zelfde spoor (muteren/lenen zelfde deel), euclidisch,
+antwoord-skelet stap 7/10/14; dichtheid naar deel
+intro/groove/break/peak; alleen toegestane stappen per rol,
+geen kick ooit, drone/texture/steelpad blijven bed (stap 1,
+hooguit stap 9), acid-motief zonder vier-op-de-vloer.
+Tune-locks alleen F-mineur 64/72/82/90 (Eb-pickup stap 15),
+filter-lock 60-104, retrig perc/squelch; nooit locks op
+CC79/80/81/95, dus acid HOLD 21/DECAY 48/DRIVE 9 en level
+exact bestaand, niet dominant. In REC/live geen IDEA.
+Host: dm.txt volledig ok incl. IDEA-expects (acid 28013->26989,
+cc0 79/80/81/95 = 21/48/9/96 na IDEA en IDEA ALL, undo exact
+terug, drone seq5 blijft 1, HOME origineel, presetwissel
+origineel); upstream 2 ok/21 fail = identiek aan 2.1. Renders
+groove -12,4 dBFS rms -25,6, PEAK4 -12,4/-24,9, IDEA
+ALL-variant groove -12,1/-26,2, geen clipping. Marker
+DM-AMPER-P 2.2, rsv 0xE8 forceert preset-update 1-16 +
+startpreset GROOVE, identiteit FM-1_932020200, .fwsc 616816 B
+SHA-256 2dc8f4330f3e357c3acfe8de04512afa15521e249bd5fd208996ad79c0d1b591.
+ZIPs release/dark-matter-techno-patterns-amper-2.2.zip en
+gecombineerd release/dark-matter-dj-testpaar-beats-2.2-patterns-2.2.zip.
+2.2 staat ernaast. Hardwaretest nodig.
+
+## Dark Matter Patterns 2.3 (DJ IDEA-testbuild, 2027-01-02)
+De maker testte Beats 2.2 + Patterns 2.2 op hardware: IDEA werkt
+goed, maar geluid "nog niet industrieel genoeg"; hij koos meteen
+geluid aanpakken. Alles van 2.2 exact (bediening, IDEA,
+presets/steps/levels/route, 135 BPM F mineur, geen kick,
+ratelpercussie, acid HOLD 21/DECAY 48/DRIVE 9 niet dominant,
+MIDI clock-in, bank-fix) behalve samples + splash-fix. Diff
+app.c vs 2.2 = alleen splash/rsv. Samples via
+tools/gen_dm_patterns23.py (eigen synthese + samples van de maker
+als gestemde lagen, geen materiaal van derden, geen rauwe foley): meer
+staal/ketting/pijp in FMSTAB en STEELPAD (bandpass op
+F-harmonischen), meer fold/ring/drive, squelch met meer
+vonken/glitch, METALHIT/GLTCHMTL/RATTLE harder gecrusht,
+TEXTURE met meer stoom/grinder, drone/hall/ghost rauwer, tom
+met meer klik/staal, bassline meer drive; acid maar fractie
+rauwer, piek gelijk. Halverwege gekalibreerd: sample-pieken
+gelijk/iets lager dan 2.2 (screech/harsh 0,54->0,52), RMS per
+spoor binnen +/-0,9 dB van 2.2 (balans blijft). Splash-fix:
+2.2 toonde fout "DM-AMPER-P 2.1"; 2.3 toont exact
+"DM-AMPER-P 2.3" (ook APP_VERSION 2.3, was 2.0). Host: dm.txt
+volledig ok incl. IDEA/UNDO/HOME/presetwissel, geen kick,
+cc0 79/80/81/95 = 21/48/9/96 na IDEA en IDEA ALL, drone seq5
+blijft 1; upstream 2 ok/21 fail = identiek aan 2.2.
+Host-render dm.wav piek -12,7 dBFS rms -26,3, geen clipping;
+hostbewijs, geen hardwarebewijs. Marker DM-AMPER-P 2.3, rsv
+0xEA forceert preset-update 1-16 + startpreset GROOVE,
+identiteit FM-1_932020300, image 504572 B, .fwsc 616816 B
+SHA-256 223a752c1b3eb3d3908e00fa39f16b03f072fa7813dd2be54ecba510c9ef1f91.
+ZIP release/dark-matter-dj-testpaar-beats-2.3-patterns-2.3.zip.
+
+## Dark Matter Patterns 2.4 (testbuild, 2027-01-02)
+De maker testte Patterns 2.3 op hardware: "de FMstab vind ik
+niet zo'n mooi geluid", daarna "FMSTAB te schel/metalig".
+Alleen Patterns; Beats blijft 2.3. Alles van
+2.3 exact (bediening, IDEA, presets/steps/route/levels,
+135 BPM F mineur, geen kick, acid HOLD 21/DECAY 48/DRIVE 9
+niet dominant, MIDI clock-in, bank-fix, alle andere samples
+byte-identiek) behalve FMSTAB + splash/rsv. Diff app.c vs
+2.3 = alleen splash/rsv. FMSTAB via
+tools/gen_dm_patterns24.py: donkere ronde korte techno-stab
+in F mineur (F2/Ab2/C3/F3 saw+square licht detuned, LP-sweep
+2500->700 Hz, lichte saturatie, sub F1/F2, lage press-body
+<300 Hz uit het samplepack van de maker); geen inharmonische
+staalpartialen, geen ring/fold, geen ketting/pijp-hoog.
+Balans: piek 0,44 = gelijk aan 2.3, RMS 0,153 vs 0,144
+(+0,5 dB, voller midden), spectrale centroide 261->190 Hz
+(duidelijk donkerder), geen dominantie. Host: dm.txt volledig
+ok incl. IDEA/UNDO/HOME/presetwissel, geen kick, acid
+21/48/9/96 na IDEA en IDEA ALL; upstream 2 ok/21 fail =
+identiek aan 2.3. Host-render dm.wav piek -13,4 dBFS
+rms -26,3, geen clipping; hostbewijs, geen hardwarebewijs.
+Marker DM-AMPER-P 2.4 (APP_VERSION 2.4), rsv 0xEB forceert
+preset-update 1-16 + startpreset GROOVE, identiteit
+FM-1_932020400, image 504572 B, .fwsc 616816 B SHA-256
+00a5291e7104bcea413a9b94f20ff796851e8bb9e757350febd9b5ac639d5d2d.
+ZIP release/dark-matter-techno-patterns-amper-2.4.zip
+(544189 B, SHA-256
+df1aa58426f688abf3b91bb5b3fad731fd7a8b1acf071c6124d1440c47137dff).
+Let op bij installatie: geen TOOLS->NEW in AmperBeats-basis (SAVE slaat
+patroon op); oude autosave kan 144 BPM tonen, dan HOME +
+wit 13 GROOVE en tempo met ALGORITHM-knop op 135 zetten.
+
+Patterns 2.4 is als helft van het paar Beats 2.3 + Patterns 2.4 op hardware goedgekeurd door de maker en gepubliceerd als GitHub-release v2.4. Identiteit FM-1_932020400.

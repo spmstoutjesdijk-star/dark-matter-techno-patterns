@@ -1,4 +1,4 @@
-# Dark Matter DM-AMPER-P 1.1 TEST Ghost Obelisks: kolommen deels gesloten (cutoffs lager), filter-LFO per kolom, route/STEELPAD/acid HOLD21/DEC48/DRV9, percussie + bassline (geen kick), externe clock-in
+# Dark Matter DM-AMPER-P 1.2 TEST hardere samples, speelwijze als 1.1 Ghost Obelisks: kolommen deels gesloten (cutoffs lager), filter-LFO per kolom, route/STEELPAD/acid HOLD21/DEC48/DRV9, percussie + bassline (geen kick), externe clock-in
 wait 600
 expect bpm 135
 expect pat 1
@@ -60,3 +60,137 @@ expect bpm 135
 expect cc0_79 21
 expect cc0_80 48
 expect cc0_81 9
+# Dark Matter 2.1 UX: zwart altijd punch-in, K1 altijd masterfilter, wit = scherm, HOME, auto-DJ
+expect pat 1
+key 1 down
+wait 100
+expect djmask 1
+key 1 up
+key 20 down
+wait 100
+expect djmask 256
+key 20 up
+wait 100
+expect djmask 0
+turn K1 -10
+wait 100
+expect djcut 107
+turn K1 10
+wait 100
+expect djcut 127
+turn K2 -5
+wait 100
+expect cc0_74 68
+key 0 down
+wait 100
+expect mute 1
+key 0 up
+wait 200
+key 0 down
+wait 100
+expect mute 0
+key 0 up
+key 23 down
+wait 200
+expect pat 12
+key 23 up
+wait 200
+key 16 down
+wait 200
+expect pat 7
+key 16 up
+tap EDIT
+wait 100
+expect menu 2
+tap HOME
+wait 100
+expect menu 0
+expect view 0
+tap ARP
+wait 100
+expect auto 1
+expect running 1
+wait 16000
+expect pat 0
+tap ARP
+wait 100
+expect auto 0
+tap PLAY
+wait 300
+expect running 0
+# Dark Matter 2.2 IDEA: EDIT+wit3 nieuwe acidpartij (21/48/9 intact), wit1 undo, wit4 IDEA ALL, HOME/preset = origineel, geen kick
+key 21 down
+wait 200
+key 21 up
+expect pat 1
+expect seq0 28013
+expect seq5 1
+tap PLAY
+wait 200
+expect running 1
+press EDIT
+wait 100
+key 4 down
+wait 100
+key 4 up
+release EDIT
+wait 100
+expect idea 1
+expect ideavalid 1
+expect running 1
+expect seq0 26989
+expect cc0_79 21
+expect cc0_80 48
+expect cc0_81 9
+expect cc0_95 96
+press EDIT
+wait 100
+key 0 down
+wait 100
+key 0 up
+release EDIT
+wait 100
+expect seq0 28013
+press EDIT
+wait 100
+key 6 down
+wait 100
+key 6 up
+release EDIT
+wait 100
+expect idea 2
+expect seq0 27949
+expect seq5 1
+expect cc0_79 21
+expect cc0_80 48
+expect cc0_81 9
+expect cc0_95 96
+tap HOME
+wait 100
+expect ideavalid 0
+expect seq0 28013
+expect seq5 1
+press EDIT
+wait 100
+key 4 down
+wait 100
+key 4 up
+release EDIT
+wait 100
+expect ideavalid 1
+key 23 down
+wait 2000
+key 23 up
+expect pat 12
+expect ideavalid 0
+expect cc0_79 21
+expect cc0_80 48
+expect cc0_81 9
+key 21 down
+wait 2000
+key 21 up
+expect pat 1
+expect seq0 28013
+tap PLAY
+wait 300
+expect running 0

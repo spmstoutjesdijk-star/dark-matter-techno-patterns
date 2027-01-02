@@ -670,6 +670,66 @@ static void comp_render(float *lr, uint32_t n)
     cmp_env = fm_flush(cmp_env);
 }
 
+
+/* Dark Matter DJ 2.0: eigen punch-in performance-laag (geen DanZai-code/geluid).
+ * Maskerbits = zwarte toetsen 1-8 in DJ-modus: 1 GATE 2 CRUSH 3 LOWCUT 4 DROP
+ * 5 WASH 6 ROLL 7 PUMP 8 DRIVE. Masterfilter-cut 0..127 (127 = open).
+ * DROP laat alleen DM_DJ_KEEP_TRACK spelen (Beats: kick, Patterns: drone). */
+#define DM_DJ_KEEP_TRACK 5
+static volatile uint32_t dj_mask;
+static volatile uint32_t dj_cut = 127u;
+void eng_dj_set(uint32_t mask, uint32_t cut) { dj_mask = mask & 0x7FFu; dj_cut = cut > 127u ? 127u : cut; }
+uint32_t eng_dj_get(void) { return dj_mask | (dj_cut << 11); }
+static float dj_lp[2], dj_lp2[2], dj_hp[2], dj_wash[2], dj_hold[2];
+static uint32_t dj_phase, dj_hold_n;
+static void dj_render(float *lr, uint32_t n)
+{
+    uint32_t mask = dj_mask, i;
+    float bpm = fx_bpm > 20.0f ? fx_bpm : 135.0f;
+    float step_len = ENG_SR * 60.0f / bpm / 4.0f;      /* 16e */
+    float cut = (float)dj_cut;
+    float fc = 60.0f * fm_exp2f(cut * (9.6f / 127.0f));
+    float a_lp = 1.0f - fm_expf(-6.2831853f * fm_minf(fc, 18000.0f) / ENG_SR);
+    float a_hp = 1.0f - fm_expf(-6.2831853f * 320.0f / ENG_SR);
+    float a_wash = 1.0f - fm_expf(-6.2831853f * 900.0f / ENG_SR);
+    for (i = 0; i < n; i++) {
+        float ph = (float)(dj_phase % (uint32_t)step_len) / step_len;
+        float g = 1.0f;
+        uint32_t ch;
+        if (mask & 1u) g *= ph < 0.5f ? 1.0f : 0.08f;                 /* GATE 16en */
+        if (mask & 32u) { float p2 = ph * 2.0f; if (p2 >= 1.0f) p2 -= 1.0f; g *= p2 < 0.45f ? 1.15f : 0.05f; } /* ROLL 32en */
+        if (mask & 64u) { float beat = (float)(dj_phase % (uint32_t)(step_len * 4.0f)) / (step_len * 4.0f); g *= 0.35f + 0.65f * beat; } /* PUMP */
+        if (mask & 1024u) { float p4 = ph * 4.0f; p4 -= (float)(int32_t)p4; g *= p4 < 0.4f ? 1.1f : 0.04f; } /* STUTTER 64en */
+        for (ch = 0; ch < 2u; ch++) {
+            float x = lr[2u * i + ch] * g;
+            if (mask & 2u) {                                          /* CRUSH: sample-hold + quantize */
+                if ((dj_hold_n & 7u) == 0u) dj_hold[ch] = (float)(int32_t)(x * 24.0f) / 24.0f;
+                x = dj_hold[ch] * 1.1f;
+            }
+            if (mask & 4u) { dj_hp[ch] += (x - dj_hp[ch]) * a_hp; x -= dj_hp[ch]; }  /* LOWCUT */
+            if (mask & 16u) { dj_wash[ch] += (x - dj_wash[ch]) * a_wash; x = x * 0.35f + dj_wash[ch] * 0.95f; } /* WASH */
+            if (mask & 128u)                                          /* DRIVE: master-saturatie */
+                x = fm_tanhf(x * 2.2f) * 0.72f;
+            if (mask & 256u) {                                        /* RISER: highpass opent over 2 maten */
+                float rp = (float)(dj_phase % (uint32_t)(step_len * 32.0f)) / (step_len * 32.0f);
+                float a_r = 1.0f - fm_expf(-6.2831853f * (200.0f + 3800.0f * rp) / ENG_SR);
+                dj_hp[ch] += (x - dj_hp[ch]) * a_r;
+                x = (x - dj_hp[ch]) * (0.7f + 0.6f * rp);
+            }
+            if (mask & 512u) {                                        /* SUB: alleen laag blijft */
+                float a_s = 1.0f - fm_expf(-6.2831853f * 180.0f / ENG_SR);
+                dj_wash[ch] += (x - dj_wash[ch]) * a_s;
+                x = dj_wash[ch] * 1.6f;
+            }
+            dj_lp[ch] += (x - dj_lp[ch]) * a_lp;                      /* masterfilter 2x 1-pool */
+            dj_lp2[ch] += (dj_lp[ch] - dj_lp2[ch]) * a_lp;
+            lr[2u * i + ch] = dj_cut >= 127u ? x : dj_lp2[ch] * 1.15f;
+        }
+        dj_phase++;
+        dj_hold_n++;
+    }
+}
+
 void eng_render(float *lr, uint32_t n)
 {
     uint32_t t, i;
@@ -928,6 +988,7 @@ void eng_render(float *lr, uint32_t n)
             s->gr += (gr_t - s->gr) * 0.005f;
             {
                 float l = x * s->gl, r = x * s->gr;
+                if ((dj_mask & 8u) && t != DM_DJ_KEEP_TRACK) { l = 0.0f; r = 0.0f; }  /* DJ DROP */
                 if (t + 1u == CMP[6])    /* Sidechain-Spur: ihr Pegel steuert den Kompressor */
                     scb[i] = fm_maxf(l < 0.0f ? -l : l, r < 0.0f ? -r : r);
                 lr[2u * i] += l;
@@ -947,4 +1008,5 @@ void eng_render(float *lr, uint32_t n)
     }
     fx_render(lr, n);
     comp_render(lr, n);
+    dj_render(lr, n);   /* Dark Matter DJ 2.0 */
 }

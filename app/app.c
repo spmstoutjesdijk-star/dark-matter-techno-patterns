@@ -37,6 +37,25 @@ static const uint8_t WHITE[16] = PLAT_WHITE_KEYS;           /* Taste je Schritt 
 static const uint8_t BLACK[11] = PLAT_BLACK_KEYS;           /* die ersten 8: Spurwahl */
 #define TRACK_KEY WHITE                                     /* Spielen: die ersten 8 weissen Tasten */
 
+static uint8_t dj_cut = 127u;           /* Dark Matter 2.1: knop 1 = altijd masterfilter, 127 open */
+static uint8_t dm_auto;                 /* auto-DJ langs de route (PLAY vasthouden / ARP) */
+static uint8_t dm_bars;                 /* maten in auto-DJ sinds laatste wissel */
+static uint32_t dm_play_down;           /* PLAY ingedrukt op (ms), 0 = los */
+static uint8_t dm_play_long;
+static uint8_t idea_valid_fwd;  /* 2.2: gezet door IDEA-code onderaan; pat_apply wist hem */            /* PLAY lang genoeg vastgehouden = auto-DJ */
+static uint8_t dm_play_was_running;     /* PLAY ingedrukt terwijl sequencer liep */
+static const uint8_t DM_ROUTE[16] = {0,8,1,9,4,10,2,11,13,3,6,14,15,5,12,7}; /* route 1-9-2-10-5-11-3-12-14-4-7-15-16-6-13-8 */
+static const uint8_t DM_PART[4] = {1,12,3,2};  /* wit 13-16: GROOVE, HEAVY(PEAK4), BREAK, PEAK */
+#define DM_IDEA_NAMES {"ACID303", "FMSTAB", "STEELPAD", "SQUELCH", "PERC", "DARKDRN", "TEXTURE", "BASSLN"}
+#define DM_IDEA_ALLOW {0x6F6F, 0x54D0, 0x0101, 0x44C4, 0xFFFF, 0x0001, 0x0101, 0xDDCD}
+#define DM_IDEA_MUST {0x0001, 0, 0x0001, 0, 0, 0x0001, 0x0001, 0}
+#define DM_IDEA_DENS {{{3,5},{7,9},{3,5},{8,11}}, {{0,0},{2,3},{0,1},{2,4}}, {{1,2},{2,2},{1,1},{2,2}}, {{1,2},{3,4},{1,2},{3,5}}, {{3,5},{8,12},{4,7},{11,15}}, {{1,1},{1,1},{1,1},{1,1}}, {{1,1},{1,1},{1,1},{1,2}}, {{2,3},{4,4},{2,4},{5,8}}}
+#define DM_IDEA_TUNED {1, 1, 1, 0, 0, 1, 1, 1}
+#define DM_IDEA_RT {0, 0, 0, 1, 1, 0, 0, 0}
+static uint32_t dm_route_next(int32_t cur, int32_t dir) {
+    uint32_t i; for (i=0;i<16u;i++) if (DM_ROUTE[i]==(uint32_t)cur) return DM_ROUTE[(i+(dir>0?1u:15u))&15u];
+    return 1u;
+}
 static volatile uint32_t bpm = 135u;   /* Dark Matter: 135 BPM */
 static volatile uint16_t seq[ENG_TRACKS] = {                /* Dark Matter Patterns 0.6 groove */
     0x4d4du,                                                /* ACID303 motief: 0 2 3 6 8 10 11 14 */
@@ -480,6 +499,7 @@ static void pat_apply(uint32_t i)        /* Audio-Interrupt: ein Muster in Seque
     }
     pat_cur = (int32_t)i;
     edited = 0;
+    idea_valid_fwd = 0;   /* 2.2 IDEA: presetwissel = origineel terug */
 }
 
 static void pat_capture(uint32_t i)      /* Hauptschleife: der jetzige Stand auf Platz i (im RAM) */
@@ -892,7 +912,12 @@ void app_panic(void)
 }
 
 /* ---------------------------------------------------------- Dark Matter --- */
-/* DM-AMPER-P 1.1 TEST (Ah Dek-klankkleuren, naast goedgekeurde 1.0):
+/* DM-AMPER-P 1.2 TEST (hardere testversie naast gepubliceerde 1.1, hard-techno
+ * richting Heavy Distortion Session; alleen samples rauwer/hypnotischer via
+ * tools/gen_dm_patterns12.py, speelwijze/steps/route/cutoffs/filter-LFO/
+ * levels exact 1.1, acid HOLD 21 / DEC 48 / DRV 9, geen kick). Eerste
+ * 1.2-boot forceert preset-update 1-16 (rsv 0xE0, backup!).
+ * DM-AMPER-P 1.1 TEST (Ah Dek-klankkleuren, naast goedgekeurde 1.0):
  * Stephan keurde 1.0 op hardware goed ("perfect") en koos daarna
  * Ah Deks geluiden namaken. Alleen samples veranderd richting
  * Ghost Obelisks/THE TOWER-wereld (eigen synthese + Stephans pack,
@@ -1001,10 +1026,10 @@ static const uint16_t DM_STEPS[16][ENG_TRACKS] = {
     {0x4809, 0x0000, 0x0100, 0x0040, 0xe880, 0x0001, 0x0001, 0x4400},   /* 16 transit: acid-pickup 14 -> peak 2 */
 };
 static const uint8_t DM_SWING[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};   /* strak op Beats-grid */
-static const char *const DM_PAT_NAME[16] = {"1 INTRO", "2 GROOVE", "3 PEAK", "4 BREAK",
-                                           "5 GROOVE 2", "6 PEAK 2", "7 BREAK 2", "8 OUTRO",
-                                           "9 INTRO 2", "10 GROOVE 3", "11 GROOVE 4", "12 PEAK 3",
-                                           "13 PEAK 4", "14 FILL", "15 REBUILD", "16 TRANSIT"};
+static const char *const DM_PAT_NAME[16] = {"1 INTRO", "2 GROOVE", "3 PEAK HEAVY", "4 BREAK",
+                                           "5 GROOVE 2", "6 PEAK2 HEAVY", "7 BREAK 2", "8 OUTRO",
+                                           "9 INTRO 2", "10 GROOVE 3", "11 GROOVE 4", "12 PEAK3 HEAVY",
+                                           "13 PEAK4 HEAVY", "14 FILL BREAK", "15 REBUILD", "16 TRANSIT"};
 /* spoorwaarden voor alle patronen: {spoor, CC, waarde}, 255 = einde.
  * CC95 level, 74 filter, 75 reso, 76 filtertype, 77 filter-env, 81 drive,
  * 82 delay-send, 83 reverb-send, 10 pan, 17/80 loop-decay, 102/105/109 LFO.
@@ -1297,8 +1322,8 @@ void app_splash(void)                                /* Dark Matter Techno Beats
     cv_blit(0, 24);
     cv_begin(240, 56, 0);
     cv_text((240 - text_w(&FONT_B, "TECHNO PATTERNS")) / 2, 0, &FONT_B, "TECHNO PATTERNS", C_WHITE);
-    cv_text((240 - text_w(&FONT_S, "DM-AMPER-P 1.1  based on AmperBeats")) / 2, 28, &FONT_S,
-            "DM-AMPER-P 1.1  based on AmperBeats", RGB(150, 150, 158));
+    cv_text((240 - text_w(&FONT_S, "DM-AMPER-P 2.4  based on AmperBeats")) / 2, 28, &FONT_S,
+            "DM-AMPER-P 2.4  based on AmperBeats", RGB(150, 150, 158));
     cv_blit(0, 140);
 }
 
@@ -1307,6 +1332,7 @@ static void bank_load(void);
 void app_init(void)
 {
     uint32_t o;
+    eng_dj_set(0, 127);   /* Dark Matter DJ 2.0 */
     eng_init();
     for (o = 0; o < NPAT / PAT_PER_OBJ; o++) {
         int got = plat_store_load(OBJ_PAT0 + o, &bank[o], sizeof bank[o]);
@@ -1378,9 +1404,10 @@ void app_init(void)
             settings.rsv = 0;
         }
         settings.magic = SET_MAGIC;
-        if (settings.rsv != 0xDFu) {      /* eerste 1.1-boot: presets 1-16 geforceerd vervangen (backup!) */
+        if (settings.rsv != 0xEBu) {      /* eerste 2.4-boot: presets 1-16 geforceerd vervangen (backup!) */
             dm_seed(1);
-            settings.rsv = 0xDFu;
+            settings.rsv = 0xEBu;
+            settings.cur = 1u;   /* 2.1: PLAY start direct in GROOVE */
             settings.cur = 1;
             for (k = 0; k < ENG_CMP_N; k++)
                 settings.comp[k] = (uint8_t)eng_comp_get(k);
@@ -1877,9 +1904,232 @@ void app_say(const char *a, const char *b)
     }
 }
 
+
+/* ------------------------------------------------ Dark Matter 2.2 IDEA ---
+ * EDIT vasthouden + wit 3 = IDEA: nieuwe partij voor het gekozen spoor
+ * (SELECT), tijdens spelen, elke druk een nieuwe variant. EDIT + wit 1 =
+ * UNDO (vorige partij terug), EDIT + wit 4 = IDEA ALL (alle sporen).
+ * HOME herstelt de originele presetpartijen; presetwissel laadt sowieso
+ * het origineel uit de bank. IDEA schrijft alleen live in RAM (seq/lk/cd),
+ * nooit in flash; alleen SAVE slaat expliciet op zoals bestaand.
+ * Generator eigen stijl, muzikaal begrensd: materiaal uit bestaande
+ * presetpartijen van hetzelfde spoor (muteren/lenen), euclidische en
+ * antwoord-patronen (stap 7/10/14), dichtheid naar deel (intro/groove/
+ * break/peak), alleen toegestane stappen per spoorrol. Tune-locks alleen
+ * bestaande F-mineur-waarden 64/72/82/90/95 (F/Ab/C/Eb/F); nooit locks op
+ * CC79/80/81/95 (acid HOLD 21/DEC 48/DRV 9 en levels blijven exact). */
+/* idea_valid = idea_valid_fwd (hierboven) */
+#define idea_valid idea_valid_fwd               /* er is een IDEA-variant actief (undo/orig beschikbaar) */
+static uint8_t idea_mask;                /* sporen van de laatste IDEA (undo) */
+static uint16_t idea_prev_steps[ENG_TRACKS], idea_orig_steps[ENG_TRACKS];
+static lock_t idea_prev_lk[NLOCK], idea_orig_lk[NLOCK];
+static lock_t idea_prev_cd[NCOND], idea_orig_cd[NCOND];
+static uint16_t idea_var;                /* variantnummer, telt per IDEA-druk */
+static uint32_t idea_rng_state = 0x9E3779B9u;
+static const char *const DM_TRK_NAME[ENG_TRACKS] = DM_IDEA_NAMES;
+static uint32_t idea_rng(void)
+{
+    uint32_t x = idea_rng_state;
+    x ^= x << 13; x ^= x >> 17; x ^= x << 5;
+    idea_rng_state = x ? x : 0x9E3779B9u;
+    return idea_rng_state;
+}
+static uint32_t idea_rnd(uint32_t n) { return n ? (idea_rng() >> 8) % n : 0u; }
+static uint32_t idea_hits(uint32_t m) { uint32_t n = 0; while (m) { n += m & 1u; m >>= 1; } return n; }
+static uint32_t idea_part(uint32_t p)    /* 0 intro, 1 groove, 2 break, 3 peak */
+{
+    if (p == 2u || p == 5u || p == 11u || p == 12u) return 3u;
+    if (p == 3u || p == 6u || p == 13u) return 2u;
+    if (p == 0u || p == 7u || p == 8u || p == 15u) return 0u;
+    return 1u;
+}
+/* toegestane stappen, verplichte stappen, dichtheid min/max per deel
+ * (intro/groove/break/peak), getuned (tune-locks), retrig-kans */
+static const uint16_t IDEA_ALLOW[ENG_TRACKS] = DM_IDEA_ALLOW;
+static const uint16_t IDEA_MUST[ENG_TRACKS] = DM_IDEA_MUST;
+static const uint8_t IDEA_DENS[ENG_TRACKS][4][2] = DM_IDEA_DENS;
+static const uint8_t IDEA_TUNED[ENG_TRACKS] = DM_IDEA_TUNED;
+static const uint8_t IDEA_RT[ENG_TRACKS] = DM_IDEA_RT;
+static void idea_snap(uint16_t *steps, lock_t *l, lock_t *c)
+{
+    uint32_t t, k;
+    for (t = 0; t < ENG_TRACKS; t++) steps[t] = seq[t];
+    for (k = 0; k < NLOCK; k++) l[k] = lk[k];
+    for (k = 0; k < NCOND; k++) c[k] = cd[k];
+}
+static void idea_restore(uint8_t mask, const uint16_t *steps, const lock_t *l, const lock_t *c)
+{
+    uint32_t t, k, i;
+    for (t = 0; t < ENG_TRACKS; t++)
+        if (mask >> t & 1u) seq[t] = steps[t];
+    for (k = 0; k < NLOCK; k++)
+        if (lk[k].pos != LK_FREE && (mask >> (lk[k].pos >> 4) & 1u)) lk[k].pos = LK_FREE;
+    for (k = 0; k < NLOCK; k++)
+        if (l[k].pos != LK_FREE && (mask >> (l[k].pos >> 4) & 1u)) {
+            for (i = 0; i < NLOCK && lk[i].pos != LK_FREE; i++) ;
+            if (i < NLOCK) lk[i] = l[k];
+        }
+    for (k = 0; k < NCOND; k++)
+        if (cd[k].pos != LK_FREE && (mask >> (cd[k].pos >> 4) & 1u)) cd[k].pos = LK_FREE;
+    for (k = 0; k < NCOND; k++)
+        if (c[k].pos != LK_FREE && (mask >> (c[k].pos >> 4) & 1u)) {
+            for (i = 0; i < NCOND && cd[i].pos != LK_FREE; i++) ;
+            if (i < NCOND) cd[i] = c[k];
+        }
+    edited = 1;
+    ui.redraw |= R_ALL;
+}
+static uint32_t idea_gen(uint32_t t, uint32_t part)
+{
+    uint32_t allow = IDEA_ALLOW[t], must = IDEA_MUST[t];
+    uint32_t lo = IDEA_DENS[t][part][0], hi = IDEA_DENS[t][part][1];
+    uint32_t target = lo + idea_rnd(hi - lo + 1u), cand = 0, tries, s;
+    uint32_t strat = idea_rnd(4u);
+    if (strat == 0u) {                   /* muteren: huidige partij als materiaal */
+        cand = seq[t] & allow;
+        for (tries = 0; tries < 3u; tries++) {
+            s = idea_rnd(16u);
+            if ((allow >> s & 1u) && !(must >> s & 1u)) cand ^= 1u << s;
+        }
+    } else if (strat == 1u) {            /* lenen: partij van hetzelfde spoor uit een preset van dit deel */
+        uint32_t src = (uint32_t)pat_cur, n;
+        for (n = 0; n < 24u; n++) {
+            uint32_t p = idea_rnd(16u);
+            if (idea_part(p) == part) { src = p; break; }
+        }
+        cand = DM_STEPS[src][t] & allow;
+        for (tries = 0; tries < 2u; tries++) {
+            s = idea_rnd(16u);
+            if ((allow >> s & 1u) && !(must >> s & 1u) && idea_rnd(2u)) cand ^= 1u << s;
+        }
+    } else if (strat == 2u) {            /* euclidisch: target hits gelijk verdeeld, geroteerd */
+        uint32_t rot = idea_rnd(16u), i;
+        for (i = 0; i < 16u; i++)
+            if (target && (i * target) % 16u < target) cand |= 1u << ((i + rot) & 15u);
+        cand &= allow;
+    } else {                             /* antwoord: skelet + antwoorden op stap 7/10/14 (idx 6/9/13) */
+        static const uint8_t ANS[6] = {6, 9, 13, 14, 7, 10};
+        cand = seq[t] & 0x1111u & allow;
+        for (tries = 0; tries < 6u && idea_hits(cand | must) < target; tries++) {
+            s = ANS[(tries + idea_rnd(6u)) % 6u];
+            if (allow >> s & 1u) cand |= 1u << s;
+        }
+    }
+    cand |= must;
+    cand &= allow | must;
+    for (tries = 0; tries < 64u && idea_hits(cand) < target; tries++) {
+        s = idea_rnd(16u);
+        if (allow >> s & 1u) cand |= 1u << s;
+    }
+    for (tries = 0; tries < 64u && idea_hits(cand) > hi; tries++) {
+        s = idea_rnd(16u);
+        if ((cand >> s & 1u) && !(must >> s & 1u)) cand &= ~(1u << s);
+    }
+    return cand;
+}
+static void idea_locks(uint32_t t, uint32_t cand)
+{
+    static const uint8_t TUNE[6] = {72, 82, 90, 64, 72, 82};   /* F-mineur: Ab C Eb F */
+    uint32_t k, s, last = 0xFFu;
+    for (k = 0; k < NLOCK; k++) {        /* locks op weggevallen stappen en verboden CC's weg */
+        if (lk[k].pos == LK_FREE || lk[k].pos >> 4 != t) continue;
+        s = lk[k].pos & 15u;
+        if (!(cand >> s & 1u) || lk[k].cc == 79u || lk[k].cc == 80u || lk[k].cc == 81u || lk[k].cc == 95u
+            || (IDEA_TUNED[t] && lk[k].cc == 16u) || lk[k].cc == LK_RT || lk[k].cc == LK_RTF)
+            lk[k].pos = LK_FREE;
+    }
+    for (k = 0; k < NCOND; k++)
+        if (cd[k].pos != LK_FREE && cd[k].pos >> 4 == t && !(cand >> (cd[k].pos & 15u) & 1u))
+            cd[k].pos = LK_FREE;
+    if (IDEA_TUNED[t])
+        for (s = 0; s < 16u; s++) {
+            if (!(cand >> s & 1u)) continue;
+            if (s == 14u) (void)lock_set(t, s, 16u, 90u);            /* Eb-pickup naar F */
+            else if (s == 8u && idea_hits(cand) <= 2u) (void)lock_set(t, s, 16u, 72u);
+            else if (s && idea_rnd(100u) < 55u) (void)lock_set(t, s, 16u, TUNE[idea_rnd(6u)]);
+            else if (!s && idea_hits(cand) == 1u && idea_rnd(2u)) (void)lock_set(t, s, 16u, 72u);
+        }
+    if (idea_rnd(100u) < 60u) {          /* een filter-lock binnen bestaande grenzen */
+        for (k = 0; k < 16u; k++) {
+            s = idea_rnd(16u);
+            if (cand >> s & 1u) { (void)lock_set(t, s, 74u, 60u + idea_rnd(45u)); break; }
+        }
+    }
+    for (s = 0; s < 16u; s++) if (cand >> s & 1u) last = s;
+    if (IDEA_RT[t] && last >= 11u && last < 16u && idea_rnd(100u) < 40u) {
+        (void)lock_set(t, last, LK_RT, 1u + idea_rnd(3u));
+        (void)lock_set(t, last, LK_RTF, 36u + idea_rnd(17u));
+    }
+}
+static void idea_apply_track(uint32_t t, uint32_t part)
+{
+    uint32_t cand = seq[t], n;
+    for (n = 0; n < 6u; n++) {
+        cand = idea_gen(t, part);
+        if (cand != seq[t]) break;
+    }
+    if (cand == seq[t]) {                /* toch iets nieuws: een toegestane antwoordstap omklappen */
+        uint32_t s;
+        for (s = 0; s < 16u && cand == seq[t]; s++)   /* eerst een hit erbij */
+            if ((IDEA_ALLOW[t] >> s & 1u) && !(cand >> s & 1u)
+                && idea_hits(cand) <= IDEA_DENS[t][part][1]) cand |= 1u << s;
+        for (s = 0; s < 16u && cand == seq[t]; s++)   /* anders een niet-verplichte eraf */
+            if ((IDEA_ALLOW[t] >> s & 1u) && !(IDEA_MUST[t] >> s & 1u) && (cand >> s & 1u)) cand &= ~(1u << s);
+    }
+    seq[t] = (uint16_t)cand;
+    idea_locks(t, cand);
+}
+static void idea_press(uint32_t all)
+{
+    uint32_t part = idea_part(pat_pending >= 0 ? (uint32_t)pat_pending : (uint32_t)pat_cur);
+    char a[24] = "", n[8];
+    idea_rng_state ^= plat_ms() * 2654435761u + (uint32_t)idea_var * 40503u + sel_track * 97u + 1u;
+    if (!idea_valid) idea_snap(idea_orig_steps, idea_orig_lk, idea_orig_cd);
+    idea_snap(idea_prev_steps, idea_prev_lk, idea_prev_cd);
+    idea_var++;
+    if (all) {
+        uint32_t t;
+        idea_mask = 0xFFu;
+        for (t = 0; t < ENG_TRACKS; t++) idea_apply_track(t, part);
+        text_cat(a, "IDEA ALL");
+    } else {
+        idea_mask = (uint8_t)(1u << sel_track);
+        idea_apply_track(sel_track, part);
+        text_cat(a, "IDEA ");
+        text_cat(a, DM_TRK_NAME[sel_track]);
+    }
+    idea_valid = 1;
+    edited = 1;
+    ui.menu = MENU_NONE;
+    uint_text(idea_var, n);
+    {
+        char b[16] = "VARIANT ";
+        text_cat(b, n);
+        app_say(a, b);
+    }
+    ui.redraw |= R_ALL;
+}
+static void idea_undo(void)
+{
+    if (!idea_valid || !idea_mask) { app_say("NO UNDO", "EDIT+W3 IDEA"); return; }
+    idea_restore(idea_mask, idea_prev_steps, idea_prev_lk, idea_prev_cd);
+    app_say("UNDO IDEA", idea_mask == 0xFFu ? "ALL" : DM_TRK_NAME[sel_track]);
+    idea_mask = 0;
+    ui.menu = MENU_NONE;
+}
+static int idea_restore_orig(void)       /* HOME: originele presetpartijen terug */
+{
+    if (!idea_valid) return 0;
+    idea_restore(0xFFu, idea_orig_steps, idea_orig_lk, idea_orig_cd);
+    idea_valid = 0;
+    idea_mask = 0;
+    return 1;
+}
+
 static void input(void)
 {
     uint32_t btn = plat_buttons(), keys, k;
+    if ((ui.btn ^ btn) >> B_EDIT & 1u) ui.redraw |= R_ALL;   /* 2.2 tools-banner */
     touch_poll();
     keys = touch_keys();
     if ((btn >> B_OCTDN & 1u) || (btn >> B_OCTUP & 1u)) {   /* Laenge: OCT- die Spur, OCT+ das Muster */
@@ -1922,9 +2172,19 @@ static void input(void)
                 app_say(pat_save(k) == 0 ? TXT("GESPEICHERT", "SAVED") : TXT("FEHLER", "ERROR"), n);
             } else {
                 ui.seq_used = 1;
+                dm_auto = 0;
                 pat_pending = (int32_t)k;
                 app_say(DM_PAT_NAME[k], "");   /* Dark Matter preset-naam */
             }
+        }
+    } else if ((btn >> B_EDIT & 1u) && !ui.rec && !live) {   /* Dark Matter 2.2: EDIT vasthouden = tools */
+        for (k = 0; k < 16u; k++) {
+            uint32_t bit = 1u << WHITE[k];
+            if (!((keys & bit) && !(ui.keys & bit))) continue;
+            if (k == 2u) idea_press(0);          /* wit 3: IDEA gekozen spoor */
+            else if (k == 0u) idea_undo();       /* wit 1: UNDO */
+            else if (k == 3u) idea_press(1);     /* wit 4: IDEA ALL */
+            else app_say("W1 UNDO W3 IDEA", "W4 IDEA ALL");
         }
     } else if (ui.rec) {                         /* Schritt-Eingabe: weisse Taste = Schritt an / aus, halten = Locks */
         for (k = 0; k < STEPS; k++) {
@@ -1948,18 +2208,7 @@ static void input(void)
                 ui.redraw |= R_ALL;
             }
         }
-    } else {                              /* Spielen: weisse Taste 1-8 = Spur 1-8; 9-16 = stumm an / aus */
-        for (k = 0; k < ENG_TRACKS; k++) {
-            uint32_t mb = 1u << WHITE[ENG_TRACKS + k];
-            if ((keys & mb) && !(ui.keys & mb)) {
-                char n[8];
-                mute ^= (uint8_t)(1u << k);
-                edited = 1;
-                uint_text(k + 1u, n);
-                app_say(mute >> k & 1u ? TXT("STUMM SPUR", "MUTED TRACK") : TXT("AN SPUR", "ON TRACK"), n);
-                ui.redraw |= R_ALL;
-            }
-        }
+    } else if (live) {                    /* Live-Aufnahme: weisse Taste 1-8 = Spur spielen (wie bisher) */
         for (k = 0; k < ENG_TRACKS; k++) {
             uint32_t bit = 1u << TRACK_KEY[k];
             if ((keys & bit) && !(ui.keys & bit)) {
@@ -1971,8 +2220,48 @@ static void input(void)
                 key_off[k] = 1;
             }
         }
+    } else {                              /* Dark Matter 2.1 HOME: wit 1-8 = mute spoor, 9-12 = route, 13-16 = delen */
+        for (k = 0; k < ENG_TRACKS; k++) {
+            uint32_t mb = 1u << WHITE[k];
+            if ((keys & mb) && !(ui.keys & mb)) {
+                char n[8];
+                mute ^= (uint8_t)(1u << k);
+                edited = 1;
+                uint_text(k + 1u, n);
+                app_say(mute >> k & 1u ? "MUTE TRACK" : "ON TRACK", n);
+                ui.redraw |= R_ALL;
+            }
+        }
+        for (k = 8; k < 16u; k++) {
+            uint32_t bit = 1u << WHITE[k];
+            if ((keys & bit) && !(ui.keys & bit)) {
+                uint32_t target;
+                dm_auto = 0;              /* handmatig kiezen heeft voorrang op auto-DJ */
+                if (k == 8u) target = dm_route_next(pat_pending >= 0 ? pat_pending : pat_cur, -1);
+                else if (k == 9u) target = dm_route_next(pat_pending >= 0 ? pat_pending : pat_cur, 1);
+                else if (k == 10u) target = 0u;          /* INTRO */
+                else if (k == 11u) target = 7u;          /* OUTRO */
+                else target = DM_PART[k - 12u];          /* GROOVE / HEAVY / BREAK / PEAK */
+                pat_pending = (int32_t)target;
+                app_say(DM_PAT_NAME[target], k == 8u ? "ROUTE PREV" : k == 9u ? "ROUTE NEXT" : "");
+                ui.redraw |= R_ALL;
+            }
+        }
     }
-    for (k = 0; k < ENG_TRACKS && !(btn >> B_SAVE & 1u) && !(btn >> B_SEQ & 1u); k++) {   /* schwarze Taste 1-8: Spur waehlen */
+    if (!ui.rec && !live) {   /* Dark Matter 2.1: zwarte toetsen zijn ALTIJD punch-ins (uitzondering: REC/live, daar spoor kiezen/wissen) */
+        static const char *const DJ_NAME[11] = {"GATE", "CRUSH", "LOWCUT", "DROP", "WASH", "ROLL",
+                                                "PUMP", "DRIVE", "RISER", "SUB", "STUTTER"};
+        uint32_t mask = 0;
+        for (k = 0; k < 11u; k++) {
+            if (keys >> BLACK[k] & 1u)
+                mask |= 1u << k;
+            if ((keys >> BLACK[k] & 1u) && !(ui.keys >> BLACK[k] & 1u))
+                app_say(DJ_NAME[k], "HOLD");
+        }
+        eng_dj_set(mask, dj_cut);
+    } else
+        eng_dj_set(0, dj_cut);
+    for (k = 0; k < ENG_TRACKS && (ui.rec || live) && !(btn >> B_SAVE & 1u) && !(btn >> B_SEQ & 1u); k++) {   /* REC/live: schwarze Taste 1-8: Spur waehlen */
         uint32_t bit = 1u << BLACK[k];
         if ((keys & bit) && !(ui.keys & bit)) {
             uint32_t a;
@@ -2006,13 +2295,14 @@ static void input(void)
             if (!running)
                 want_start = 1;
             app_say("LIVE", TXT("AUFNAHME", "RECORDING"));
-        } else if (k == B_PLAY) {
-            if (running) {
-                want_stop = 1;
-                live = 0;
-            } else
+        } else if (k == B_PLAY) {   /* Dark Matter 2.1: tik = start/stop, vasthouden = auto-DJ */
+            dm_play_down = plat_ms() ? plat_ms() : 1u;
+            dm_play_long = 0;
+            dm_play_was_running = running;
+            if (!running) {
                 want_start = 1;
-            app_say(running ? "STOP" : "START", "");
+                app_say(DM_PAT_NAME[pat_cur], "PLAY");
+            }
         } else if (k == B_SAVE && ui.rec && held_track(keys) >= 0) {   /* REC + Spurtaste + SAVE: Spur merken */
             char n[8];
             uint32_t t = (uint32_t)held_track(keys);
@@ -2044,25 +2334,19 @@ static void input(void)
                 ui.rec_used = 1;
                 app_say("LIVE", TXT("AUS", "OFF"));
             }
-        } else if (k == B_HOME && ui.rec && held_track(keys) >= 0) {   /* REC + Spurtaste gehalten: Spur leeren */
-            char n[8];
-            uint32_t t = (uint32_t)held_track(keys);
-            (void)track_clear(t);
-            uint_text(t + 1u, n);
-            app_say(TXT("SPUR GELEERT", "TRACK CLEARED"), n);
-            ui.trk_used = 1;
+        } else if (k == B_HOME) {         /* Dark Matter 2.1: HOME brengt je altijd terug naar het speelscherm */
+            ui.menu = MENU_NONE;
+            ui.view = VIEW_SEQ;
+            ui.rec = 0;
+            ui.hold = -1;
+            app_say(DM_PAT_NAME[pat_cur], idea_restore_orig() ? "ORIGINAL" : "HOME");
             ui.redraw |= R_ALL;
-        } else if (k == B_HOME && lock_mode()) {   /* Schritt gehalten: seine Locks loeschen */
-            char n[8];
-            ui.hold_used = 1;
-            uint_text(lock_clear(sel_track, (uint32_t)ui.hold), n);
-            app_say(TXT("LOCKS WEG", "LOCKS CLEARED"), n);
-            ui.redraw |= R_ALL;
-        } else if (k == B_HOME) {         /* Menue zu; sonst: Sequenzer <-> Regler */
-            if (ui.menu)
-                ui.menu = MENU_NONE;
-            else
-                ui.view = AB_CTRL_VIEW ? (uint8_t)(ui.view ^ 1u) : (uint8_t)VIEW_SEQ;   /* (oeffentlich: nur der Sequenzer) */
+        } else if (k == B_ARP && !ui.rec) {   /* Dark Matter 2.1: ARP buiten REC = auto-DJ aan/uit (in REC TRIG-menu) */
+            dm_auto = (uint8_t)!dm_auto;
+            dm_bars = 0;
+            if (dm_auto && !running)
+                want_start = 1;
+            app_say(dm_auto ? "AUTO DJ ON" : "AUTO DJ OFF", dm_auto ? "ROUTE 8 BARS" : "");
             ui.redraw |= R_ALL;
         } else {
             uint32_t m;
@@ -2081,6 +2365,23 @@ static void input(void)
         ui.hold = -1;
         app_say(TXT("SCHRITTE", "STEP ENTRY"), ui.rec ? TXT("EINGEBEN", "ON") : TXT("AUS", "OFF"));
     }
+    if (dm_play_down && (btn >> B_PLAY & 1u) && !dm_play_long && plat_ms() - dm_play_down >= 600u) {
+        dm_play_long = 1;                 /* PLAY vasthouden: auto-DJ langs de route */
+        dm_auto = 1;
+        dm_bars = 0;
+        app_say("AUTO DJ ON", "ROUTE 8 BARS");
+        ui.redraw |= R_ALL;
+    }
+    if (dm_play_down && !(btn >> B_PLAY & 1u)) {   /* PLAY losgelaten */
+        if (!dm_play_long && dm_play_was_running) { /* tik terwijl het liep: stoppen (ook auto-DJ) */
+            want_stop = 1;
+            live = 0;
+            dm_auto = 0;
+            app_say("STOP", "");
+        }
+        dm_play_down = 0;
+        dm_play_long = 0;
+    }
     {                                     /* Live: die gehaltenen schwarzen Spurtasten loeschen */
         uint16_t m = 0;
         if (live)
@@ -2096,11 +2397,37 @@ static void input(void)
     }
     for (k = 0; k < NE; k++) {
         int32_t e = plat_enc((int)k);
-        if (e && k >= EN_K1 && k <= EN_K4 && ui.menu != MENU_NONE) {   /* ein Wert im Menue */
-            if (MENUS[ui.menu].track < 2u)    /* (Global: nur Swing gehoert zum Muster; TRIG: selbst) */
+        if (e && k == EN_K1) {   /* Dark Matter 2.1: knop 1 is ALTIJD masterfilter, ook in een menu */
+            int32_t v = (int32_t)dj_cut + e * 2;
+            char n[8];
+            dj_cut = (uint8_t)(v < 0 ? 0 : v > 127 ? 127 : v);
+            eng_dj_set(eng_dj_get() & 0x7FFu, dj_cut);
+            uint_text(dj_cut, n);
+            app_say("MASTER FILTER", n);
+            ui.redraw |= R_ALL;
+        }
+        if (e && k >= EN_K2 && k <= EN_K4 && ui.menu != MENU_NONE) {   /* menuwaarden op K2-K4 (K1 blijft master) */
+            if (MENUS[ui.menu].track < 2u)
                 edited = 1;
-            menu_turn(menu_pg()->cc[k - EN_K1], e);
+            menu_turn(menu_pg()->cc[k - EN_K2], e);
             ui.redraw |= R_PARAM;
+        }
+        if (e && k >= EN_K2 && k <= EN_K4 && ui.menu == MENU_NONE && !ui.rec) {
+            /* Dark Matter 2.1 laagspelen zonder menu: K2 cutoff, K3 reso, K4 level van gekozen spoor */
+            static const uint8_t DM_KCC[3] = {74, 75, 95};
+            static const char *const DM_KNAME[3] = {"CUTOFF", "RESO", "LEVEL"};
+            uint32_t cc = DM_KCC[k - EN_K2];
+            int32_t v = (int32_t)trk_base(sel_track, cc) + e * 2;
+            char n[8], tn[24] = "";
+            v = v < 0 ? 0 : v > 127 ? 127 : v;
+            trk_write(cc, (uint32_t)v);
+            edited = 1;
+            text_cat(tn, eng_sample_name(sel_track));
+            text_cat(tn, " ");
+            text_cat(tn, DM_KNAME[k - EN_K2]);
+            uint_text((uint32_t)v, n);
+            app_say(tn, n);
+            ui.redraw |= R_ALL;
         }
         if (e && k == EN_SELECT) {        /* Spur waehlen */
             int32_t v = (int32_t)sel_track + (e > 0 ? 1 : -1);
@@ -2116,7 +2443,13 @@ static void input(void)
             }
             ui.redraw |= R_ALL;
         }
-        if (e && k == EN_PRESET) {        /* Sample der gewaehlten Spur */
+        if (e && k == EN_PRESET && ui.menu != MENU_NONE) {   /* 2.1: 4e menuwaarde (K1 is masterfilter) */
+            if (MENUS[ui.menu].track < 2u)
+                edited = 1;
+            menu_turn(menu_pg()->cc[3], e);
+            ui.redraw |= R_PARAM;
+        }
+        if (e && k == EN_PRESET && ui.menu == MENU_NONE) {        /* Sample der gewaehlten Spur */
             int32_t slots = (int32_t)eng_sample_slots();
             int32_t v = (int32_t)eng_get(sel_track, 19u) + e;
             char n[24], tn[8];
@@ -2167,16 +2500,32 @@ static void input(void)
                     dim |= 1u << WHITE[k];
             if (ps < STEPS)
                 lit |= 1u << WHITE[ps];
-        } else {
-            for (k = 0; k < ENG_TRACKS; k++) {
+        } else if (live) {
+            for (k = 0; k < ENG_TRACKS; k++)
                 if (eng_sounding(k))
                     lit |= 1u << TRACK_KEY[k];
-                if (!(mute >> k & 1u))   /* Mute-Tasten: schwach = spielt, dunkel = stumm */
-                    dim |= 1u << WHITE[ENG_TRACKS + k];
+        } else {   /* Dark Matter 2.1: wit 1-8 mute (zwak=aan), 9-12 route, 13-16 delen (helder=actief deel) */
+            for (k = 0; k < ENG_TRACKS; k++) {
+                if (eng_sounding(k) && !(mute >> k & 1u))
+                    lit |= 1u << WHITE[k];
+                else if (!(mute >> k & 1u))
+                    dim |= 1u << WHITE[k];
+            }
+            for (k = 8; k < 12u; k++)
+                dim |= 1u << WHITE[k];
+            for (k = 0; k < 4u; k++) {
+                if ((int32_t)DM_PART[k] == (pat_pending >= 0 ? pat_pending : pat_cur))
+                    lit |= 1u << WHITE[12u + k];
+                else
+                    dim |= 1u << WHITE[12u + k];
+            }
+            if (dm_auto && (plat_ms() / 250u & 1u))
+                lit |= 1u << WHITE[9];    /* auto-DJ: NEXT knippert */
+            if (btn >> B_EDIT & 1u) {     /* 2.2 tools: wit 1 UNDO, 3 IDEA, 4 IDEA ALL */
+                lit |= 1u << WHITE[0] | 1u << WHITE[2] | 1u << WHITE[3];
+                dim &= ~(1u << WHITE[0] | 1u << WHITE[2] | 1u << WHITE[3]);
             }
         }
-        if (!((btn >> B_SAVE & 1u) || (btn >> B_SEQ & 1u)))
-            lit |= 1u << BLACK[sel_track];
         plat_lights(bl, lit, 0, dim, 1);
     }
 }
@@ -2588,6 +2937,11 @@ static void draw(void)
     }
     if (ui.menu != MENU_NONE) {
         draw_menu(r);
+        if (ui.btn >> B_EDIT & 1u) {      /* Dark Matter 2.2: tools zolang EDIT vastgehouden wordt */
+            cv_begin(240, 20, C_BLACK);
+            cv_text(8, 3, &FONT_XS, "W1 UNDO  W3 IDEA  W4 IDEA ALL", C_HI);
+            cv_blit(0, 220);
+        }
         return;
     }
     /* Kopf */
@@ -2599,9 +2953,9 @@ static void draw(void)
     } else {
         int32_t x;
         t[0] = 0;
-        text_cat(t, TXT("MUSTER ", "PATTERN "));
-        uint_text((uint32_t)pat_cur + 1u, n);
-        text_cat(t, n);
+        text_cat(t, DM_PAT_NAME[pat_cur]);   /* Dark Matter 2.1: deel + preset op het speelscherm */
+        if (dm_auto)
+            text_cat(t, " AUTO");
         x = cv_text(8, 6, &FONT_B, t, C_WHITE);
         if (edited)
             cv_text(x + 2, 6, &FONT_B, "*", C_HI);
@@ -2636,9 +2990,9 @@ static void draw(void)
         if (!(r & R_GRID))
             return;
         for (half = 0; half < 2u; half++) {
-            cv_begin(240, 100, C_BLACK);
+            cv_begin(240, 96, C_BLACK);
             for (i = 4u * half; i < 4u * half + 4u; i++) {
-                int32_t y = (int32_t)(i - 4u * half) * 25;
+                int32_t y = (int32_t)(i - 4u * half) * 24;
                 int on = eng_sounding(i);
                 uint32_t bits = seq[i], lmask = lock_steps(i), tl = tlen[i] < mlen ? tlen[i] : mlen;   /* (was nie erreicht wird: Strich) */
                 uint32_t tps = ps < STEPS ? trk_step(i, ps) : 0xFFu;   /* der laufende Schritt dieser Spur */
@@ -2671,8 +3025,13 @@ static void draw(void)
                     }
                 }
             }
-            cv_blit(0, 36 + (int32_t)half * 100);
+            cv_blit(0, 36 + (int32_t)half * 96);
         }
+        cv_begin(240, 16, C_BLACK);   /* Dark Matter 2.1: wit doet wat hier staat */
+        cv_text(8, 2, &FONT_XS, ui.btn >> B_EDIT & 1u ? "W1 UNDO  W3 IDEA  W4 IDEA ALL"
+                                : "W1-8 MUTE W9/10 ROUTE EDIT=IDEA", C_GRAY);
+        cv_text(232 - text_w(&FONT_XS, "K1 FILTER"), 2, &FONT_XS, "K1 FILTER", C_HI);
+        cv_blit(0, 224);
         return;
     }
 
@@ -2729,6 +3088,12 @@ void app_frame(void)
     ann_tick(now);
     for (i = 0; i < ENG_TRACKS; i++)
         snd |= (uint32_t)eng_sounding(i) << i;
+    if (dm_auto && running && play_step == 0u && last_step != 0u && last_step < STEPS) {
+        if (++dm_bars >= 8u) {            /* auto-DJ: elke 8 maten volgende route-preset op de maat */
+            dm_bars = 0;
+            pat_pending = (int32_t)dm_route_next(pat_cur, 1);
+        }
+    }
     if (play_step != last_step || snd != last_sound) {   /* Lauflicht: nur das Raster */
         last_step = play_step;
         last_sound = snd;
@@ -2793,6 +3158,18 @@ int app_expect(const char *what, int *got)
         *got = (int)eng_fx_get((uint32_t)atoi(what + 2));
     else if (!strcmp(what, "since"))
         *got = (int)since_step;
+    else if (!strcmp(what, "dj"))
+        *got = 1;                          /* 2.1: punch-ins altijd aan, geen modus */
+    else if (!strcmp(what, "auto"))
+        *got = dm_auto;
+    else if (!strcmp(what, "idea"))
+        *got = idea_var;
+    else if (!strcmp(what, "ideavalid"))
+        *got = idea_valid;
+    else if (!strcmp(what, "djmask"))
+        *got = (int)(eng_dj_get() & 0x7FFu);
+    else if (!strcmp(what, "djcut"))
+        *got = dj_cut;
     else if (!strcmp(what, "live"))
         *got = live;
     else if (!strcmp(what, "rec"))

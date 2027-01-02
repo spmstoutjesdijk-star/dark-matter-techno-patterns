@@ -27,7 +27,7 @@ void app_frame(void);
 void app_input_only(void);
 void app_say(const char *a, const char *b);
 
-#define APP_VERSION "DM-AMPER-P 0.3"
+#define APP_VERSION "DM-AMPER-P 2.4"
 
 /* die Sample-Bank als Datei fuer den Rechner (Companion: docs/COMPANION.md; die Sample-Werkstatt schreibt sie) */
 #define APP_FILES

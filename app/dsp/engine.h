@@ -11,7 +11,9 @@ void eng_init(void);
 void eng_note_on(uint32_t track, int32_t semis, uint32_t vel);   /* semis: Abstand zu C4 (Note 60) */
 void eng_note_off(uint32_t track);
 void eng_cc(uint32_t track, uint32_t cc, uint32_t val);           /* Digitakt-CC, Wert 0..127 */
-void eng_render(float *lr, uint32_t n);                           /* n Stereo-Frames, -1..1 */
+void eng_render(float *lr, uint32_t n);
+void eng_dj_set(uint32_t mask, uint32_t cut);   /* Dark Matter DJ 2.0 punch-ins + masterfilter */
+uint32_t eng_dj_get(void);                           /* n Stereo-Frames, -1..1 */
 
 uint32_t eng_get(uint32_t track, uint32_t cc);                    /* gespeicherter CC-Wert (Anzeige) */
 
